@@ -87,7 +87,7 @@ GitHub Pages를 이용하면 학생들이 파일을 따로 내려받지 않고 �
 실제 주소는 저장소 이름과 설정에 따라 달라집니다. 저장소 권한이나 학교 계정의 정책에 따라 Pages 사용이 제한될 수 있습니다. 사이트를 공개하기 전에 개인정보나 학교 내부 자료가 포함되어 있지 않은지 확인하세요.
 
 공식 안내: [GitHub Pages 사이트 만들기](https://docs.github.com/ko/pages/getting-started-with-github-pages/creating-a-github-pages-site) · [게시 소스 설정](https://docs.github.com/ko/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
+https://a6877-hash.github.io/ghlrP/
 ### 권장 저장소 구조
 
 ```text
