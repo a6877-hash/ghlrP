@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>야, 너두 회계 할 수 있어!</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f7faf5;color:#203e32;font-family:'Pretendard','Malgun Gothic',sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:24px max(6%,calc((100% - 1120px)/2));background:white;border-bottom:1px solid #e2eae1}.brand{font-weight:900;font-size:22px}.tag{font-size:13px;color:#52735e}main{max-width:1120px;margin:auto;padding:42px 24px}.hero{background:#dcefdc;border-radius:30px;padding:54px 46px;display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{font-size:14px;font-weight:bold;letter-spacing:2px;color:#39704b}h1{font-size:clamp(32px,5vw,58px);line-height:1.2;margin:18px 0;letter-spacing:-3px}h1 span{color:#c84b61}.hero p{line-height:1.8;color:#466351}.melon{width:230px;flex-shrink:0;transform:rotate(-12deg)}h2{margin:42px 0 8px;font-size:26px}.sub{color:#607469;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.tile{font:inherit;text-align:left;cursor:pointer;border:1px solid #e0e8df;background:white;border-radius:22px;padding:25px 20px;color:inherit;min-height:210px;transition:.2s}.tile:hover,.tile:focus-visible{transform:translateY(-5px);border-color:#4b9864;box-shadow:0 10px 24px #234b3414}.symbol{display:grid;place-items:center;background:#e6f2e5;width:54px;height:54px;border-radius:16px;font-size:28px}.tile:nth-child(even) .symbol{background:#ffe6e9}.tile h3{font-size:21px;margin:22px 0 10px}.tile p{font-size:14px;color:#607469;line-height:1.6;min-height:44px}.arrow{color:#34754b;font-weight:bold;font-size:13px}footer{text-align:center;padding:30px 20px;color:#607469;font-size:13px}dialog{border:0;border-radius:22px;padding:30px;max-width:90%;color:#203e32;box-shadow:0 12px 60px #0003}dialog::backdrop{background:#183e3266}dialog button{border:0;border-radius:10px;background:#286b46;color:white;padding:12px 25px;cursor:pointer} @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.melon{width:150px}}@media(max-width:520px){.hero{padding:30px 24px}.melon{display:none}.grid{gap:10px}.tile{padding:18px 13px}.tile h3{font-size:17px}header{padding:18px}.tag{font-size:11px}}
+
+body{background:#f5f7fb;color:#14243f}header{border-color:#e0e5ed}.tag,.sub,footer{color:#65738a}.hero{background:#14243f;color:white}.eyebrow,.hero p{color:#cbd5e5}h1 span{color:#fff}.tile{border-color:#dce3ed;border-radius:16px;min-height:110px;text-align:center;display:flex;align-items:center;justify-content:center;padding:24px 12px}.tile h3{margin:0}.tile .symbol{display:none}.tile:hover,.tile:focus-visible{border-color:#14243f;box-shadow:0 10px 24px #14243f18}.melon{filter:grayscale(1);opacity:.85}dialog{color:#14243f}dialog::backdrop{background:#14243f66}dialog button{background:#14243f}
+body,button,dialog{font-family:'Nanum Pen Script','Segoe Print','Malgun Gothic',cursive}
+
+[hidden]{display:none!important}.practice{max-width:760px}.paper{background:white;border:1px solid #dce3ed;border-radius:22px;padding:30px}.practice button{background:#14243f;color:white;border:0;border-radius:10px;padding:10px 22px;font-size:22px;cursor:pointer}.practice button:disabled{opacity:.45;cursor:default}.practice select,.practice input{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:10px;font:inherit;font-size:22px;background:white;color:#14243f}.entry{display:grid;grid-template-columns:1fr 1fr;gap:16px}.entry label{display:block;margin:12px 0 6px}.practice{font-size:23px}.practice h1{letter-spacing:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}#feedback{line-height:1.5;white-space:pre-line}.practice .back{background:white;color:#14243f;border:1px solid #dce3ed}@media(max-width:520px){.paper{padding:18px}.entry{gap:10px}}
+
+ .levelGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.levelGrid button{padding:26px;font-size:32px}.navActions{display:flex;gap:10px;flex-wrap:wrap}.journalLine{display:grid;gap:8px;margin-top:12px}.answerOptions{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;border:1px solid #dce3ed;border-radius:10px;padding:12px;cursor:pointer}.practice .option input{width:auto;accent-color:#14243f}.option:has(input:checked){border-color:#14243f;background:#f5f7fb}.practice select{min-width:0}.practice h2{line-height:1.45}.practice input{min-width:0}
+#journalWrongButtons{grid-template-columns:repeat(2,minmax(0,1fr))}#journalWrongButtons button{font-size:clamp(12px,3.5vw,20px);white-space:nowrap;padding:14px 6px;min-width:0}
+
+.flashStudy{max-width:760px}.flashStudy .flashStatus{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#65738a;font-size:22px}.flashTrack{height:7px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:14px 0 20px}.flashFill{height:100%;background:#14243f;width:0%;transition:width .2s}.flashStudy .flashCard{display:block;width:100%;min-height:310px;padding:28px;background:white;color:#14243f;border:1px solid #dce3ed;border-radius:22px;text-align:center;box-shadow:0 8px 24px #14243f0d;touch-action:pan-y}.flashStudy .flashCard[aria-pressed=true]{background:#f5f7fb;border-color:#14243f}.flashFace{display:block}.flashWord{display:block;font-size:clamp(34px,7vw,58px);font-weight:700;margin:24px 0}.flashHint{display:block;font-size:18px;color:#65738a;margin-top:18px}.flashBackTitle{font-size:34px;display:block;font-weight:700;margin-bottom:8px}.flashDesc{display:block;font-size:24px;line-height:1.5}.flashExample{display:block;text-align:left;border-top:1px solid #dce3ed;margin-top:16px;padding-top:12px;line-height:1.45;font-size:21px}.flashExample strong,.flashExample span{display:block;margin:5px 0}.flashActions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}.flashStudy .flashActions button{font-size:clamp(18px,4vw,24px);padding:13px 6px;white-space:nowrap}.flashStudy #flashAgain{margin-top:15px}.flashStudy #flashComplete{text-align:center;padding:28px 12px}.flashStudy #flashComplete h2{margin-top:0}@media(max-width:520px){.flashStudy .flashCard{padding:20px 12px;min-height:260px}.flashExample{font-size:19px}}
+
+#accountQuizChoices{display:grid;gap:10px;margin:18px 0}#accountQuizPage .accountQuizOption{display:block;width:100%;background:white;color:#14243f;border:1px solid #dce3ed;text-align:left;padding:12px 16px}#accountQuizPage .accountQuizOption[aria-pressed="true"]{background:#e8eef7;border-color:#14243f}#accountQuizPage .accountQuizOption[data-result="correct"]{color:#245b3c;border-color:#70a484;background:#e7f5ec}#accountQuizPage .accountQuizOption[data-result="wrong"]{color:#a32940;border-color:#dca1a9;background:#fdf0f1}#accountQuizFeedback{white-space:pre-line;line-height:1.55}
+</style></head><body><header><div class="brand">전산회계</div><div class="tag">전산회계 학습 서비스</div></header><main id="home"><section class="hero"><div><div class="eyebrow">ACCOUNTING MADE EASY</div><h1>야, 너두<br><span>회계</span> 할 수 있어!</h1><p>어렵게만 느껴졌던 전산회계,<br>기초부터 실전까지 쉽고 재미있게 배워봐요.</p></div></section><h2>오늘은 무엇을 공부할까요?</h2><p class="sub">원하는 학습 카테고리를 선택해 보세요.</p><section class="grid" aria-label="학습 카테고리"><button class="tile" data-name="분개"><span class="symbol">📝</span><h3>분개</h3></button><button class="tile" data-name="결산"><span class="symbol">📊</span><h3>결산</h3></button><button class="tile" data-name="계정과목"><span class="symbol">🧠</span><h3>계정과목</h3></button><button class="tile" data-name="기출문제"><span class="symbol">🎯</span><h3>기출문제</h3></button></section></main><main id="levelPage" class="practice" hidden><button class="back" id="levelHome">← 메인 화면</button><h1 id="levelTitle"></h1><section class="paper"><h2 style="margin-top:0">급수를 선택하세요.</h2><div class="levelGrid"><button data-level="1">1급</button><button data-level="2">2급</button></div><div class="levelGrid" id="journalWrongButtons" hidden><button class="back" id="wrongLevel1" type="button">1급 오답 (0개)</button><button class="back" id="wrongLevel2" type="button">2급 오답 (0개)</button></div><p id="wrongLevelHint" role="status" hidden></p></section></main><main id="practice" class="practice" hidden><div class="navActions"><button class="back" id="back">← 급수 선택</button><button class="back" id="practiceHome">메인 화면</button></div><h1 id="practiceTitle"></h1><p class="sub" id="mockNote" hidden>시험 유형을 참고한 자체 제작 모의문제입니다.</p><section class="paper"><div id="progress"></div><h2 id="question" style="margin-top:16px"></h2><p id="instructions"></p><form id="answer"><div id="fields"></div><div class="actions"><button type="button" id="prev" class="back" hidden>← 이전 문제</button><button id="check" type="submit">정답 확인</button><button type="button" id="next" disabled>다음 문제</button><button type="button" id="reviewResults" class="back" hidden>결과로 돌아가기</button></div></form><p id="feedback" role="status"></p><div class="actions" id="reviewActions" hidden><button id="wrongReview" type="button">오답 확인</button></div><button id="restart" hidden>새 문제 풀기</button><button id="stopRetry" type="button" class="back" hidden>오답 그만 풀기</button></section></main><main id="flashPage" class="practice flashStudy" hidden><div class="navActions"><button id="flashBack" class="back" type="button">← 급수 선택</button><button id="flashHome" class="back" type="button">메인 화면</button></div><h1 id="flashTitle">계정과목</h1><section class="paper"><div class="flashStatus"><span id="flashProgress"></span><span id="flashLearned"></span></div><div class="flashTrack" aria-hidden="true"><div class="flashFill" id="flashFill"></div></div><p id="flashNotice" role="status"></p><div id="flashActive"><button id="flashCard" type="button" class="flashCard" aria-pressed="false" aria-label="카드 뒤집기"><span id="flashFront" class="flashFace"><span class="flashWord" id="flashWord"></span><span class="flashHint">카드를 눌러 설명과 예시 분개 확인</span></span><span id="flashReverse" class="flashFace" hidden><span class="flashBackTitle" id="flashBackWord"></span><span id="flashKind" class="flashHint"></span><span class="flashDesc" id="flashDesc"></span><span class="flashExample"><strong>예시 분개</strong><span id="flashSituation"></span><span id="flashDebit"></span><span id="flashCredit"></span></span><span class="flashHint">카드를 눌러 앞면으로 돌아가기</span></span></button><div class="flashActions"><button id="flashYes" type="button">← 외웠어요</button><button id="flashNo" type="button" class="back">못 외웠어요 →</button></div></div><div id="flashComplete" hidden><h2>모든 카드를 외웠어요!</h2><p id="flashSummary"></p><button id="flashAgain" type="button">다시 학습하기</button></div></section></main><main id="accountQuizPage" class="practice" hidden><div class="navActions"><button id="accountQuizBack" class="back" type="button">← 급수 선택</button><button id="accountQuizHome" class="back" type="button">메인 화면</button></div><h1 id="accountQuizTitle">계정과목 오답 퀴즈</h1><section class="paper"><div id="accountQuizProgress"></div><h2 id="accountQuizQuestion" style="margin-top:16px"></h2><p id="accountQuizInstructions">설명에 해당하는 계정과목을 고르세요.</p><div id="accountQuizActive"><div id="accountQuizChoices" role="group" aria-label="계정과목 선택"></div><div class="actions"><button id="accountQuizCheck" type="button" disabled>정답 확인</button><button id="accountQuizNext" type="button" disabled>다음 문제</button></div></div><p id="accountQuizFeedback" role="status"></p><button id="accountQuizStop" class="back" type="button">오답 그만 풀기</button></section></main><footer>한 번 더 확인하기 · 명확하게 사실 확인하기</footer><script>
+const $=id=>document.getElementById(id);
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const rand=(min,max)=>min+Math.floor(Math.random()*(max-min+1));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const journal=(text,debit,credit,why)=>({type:'journal',text,debit,credit,why});
+const simple=(text,d,c,n,why)=>journal(text,[[d,n]],[[c,n]],why);
+const choice=(text,correct,wrong,why)=>({type:'choice',text,correct,options:shuffle([correct,...wrong]),why});
+const closingEntry=(text,d,c,n,why,math)=>({...simple(text,d,c,n,why),closing:true,math});
+const number=(text,correct,why)=>({type:'number',text,correct,why});
+const classifications=(name,kind,why)=>choice(name+'의 계정 분류는?',kind,['자산','부채','자본','수익','비용'].filter(x=>x!==kind).slice(0,3),why);
+const bank={
+'분개':{
+ 2: [
+ n=>simple('개인기업을 시작하며 현금 '+won(n)+'을 출자하였다.','현금','자본금',n,'자산과 자본이 증가합니다.'),
+ n=>simple('상품 '+won(n)+'을 현금으로 매입하였다. (3분법)','매입','현금',n,'3분법에서 매입을 차변에 기록합니다.'),
+ n=>simple('상품 '+won(n)+'을 외상으로 판매하였다. (3분법)','외상매출금','매출',n,'외상매출금이 증가하고 매출이 발생합니다.'),
+ n=>simple('직원 급여 '+won(n)+'을 현금으로 지급하였다.','급여','현금',n,'비용이 발생하고 현금이 감소합니다.'),
+ n=>simple('외상매출금 '+won(n)+'을 현금으로 회수하였다.','현금','외상매출금',n,'현금이 증가하고 외상매출금이 감소합니다.'),
+ n=>simple('외상매입금 '+won(n)+'을 현금으로 지급하였다.','외상매입금','현금',n,'부채와 현금이 감소합니다.'),
+ n=>simple('업무용 책상 '+won(n)+'을 현금으로 구입하였다. (비품 처리)','비품','현금',n,'비품이 증가하고 현금이 감소합니다.'),
+ n=>simple('은행에서 '+won(n)+'을 단기 차입하여 보통예금에 입금받았다.','보통예금','단기차입금',n,'예금과 단기차입금이 증가합니다.'),
+ n=>simple('이번 달 사무실 임차료 '+won(n)+'을 현금 지급하였다.','임차료','현금',n,'비용이 증가하고 현금이 감소합니다.'),
+ n=>simple('현금 '+won(n)+'을 보통예금에 입금하였다.','보통예금','현금',n,'보통예금은 증가, 현금은 감소합니다.')
+ ],
+ 1:[
+ n=>journal('일반과세 사업자가 상품을 공급가액 '+won(n)+'에 매입하고 전액 외상으로 하였다. 부가세 10%, 전액 공제 가능, 상품계정 처리.',[['상품',n],['부가세대급금',n/10]],[['외상매입금',n+n/10]],'상품 공급가액과 공제받을 매입세액을 차변에 기록합니다.'),
+ n=>journal('상품을 공급가액 '+won(n)+'에 외상 판매했다. 부가세 10%, 매출원가 분개는 생략한다.',[['외상매출금',n+n/10]],[['상품매출',n],['부가세예수금',n/10]],'채권은 공급대가, 매출은 공급가액, 매출세액은 부가세예수금입니다.'),
+ n=>journal('업무용 기계장치를 공급가액 '+won(n)+'에 취득하고 보통예금으로 결제하였다. 부가세 10%, 전액 공제 가능.',[['기계장치',n],['부가세대급금',n/10]],[['보통예금',n+n/10]],'공제 가능한 매입세액은 취득원가와 구분합니다.'),
+ n=>journal('취득원가 '+won(n*5)+', 감가상각누계액 '+won(n*2)+'인 비품을 '+won(n*4)+'에 현금 처분하였다. 부가세는 고려하지 않는다.',[['현금',n*4],['감가상각누계액',n*2]],[['비품',n*5],['유형자산처분이익',n]],'처분가액이 장부금액보다 '+won(n)+' 많습니다.'),
+ n=>journal('취득원가 '+won(n*5)+', 감가상각누계액 '+won(n*2)+'인 비품을 '+won(n*2)+'에 현금 처분하였다. 부가세는 고려하지 않는다.',[['현금',n*2],['감가상각누계액',n*2],['유형자산처분손실',n]],[['비품',n*5]],'장부금액에서 처분대금을 차감한 금액이 처분손실입니다.'),
+ n=>simple('제조공장 원재료 '+won(n)+'을 생산에 직접 투입하였다. (계속기록법)','재공품','원재료',n,'직접재료비는 재공품 원가에 포함합니다.'),
+ n=>simple('당기 제조를 완료한 제품의 제조원가 '+won(n)+'을 제품계정으로 대체하였다.','제품','재공품',n,'완성된 제품의 원가는 재공품에서 제품으로 이동합니다.'),
+ n=>simple('업무에 사용하는 특허권 '+won(n)+'을 취득하고 보통예금으로 지급했다. 부가세는 고려하지 않는다.','특허권','보통예금',n,'특허권은 무형자산입니다.'),
+ n=>journal('주식을 총 '+won(n*2)+'에 발행하고 대금을 보통예금에 납입받았다. 액면총액은 '+won(n)+'이다.',[['보통예금',n*2]],[['자본금',n],['주식발행초과금',n]],'액면초과액은 자본잉여금입니다.'),
+ n=>simple('매출채권에 대한 대손충당금 부족액 '+won(n)+'을 추가 설정한다.','대손상각비','대손충당금',n,'추가 설정액을 대손상각비로 인식합니다.')
+ ]},
+'결산':{
+ 2:[
+ n=>closingEntry('10월 1일에 1년치 보험료 '+won(n*12)+'을 지급하고 전액 보험료로 기록했다. 12월 31일 결산정리분개를 하시오. (월할 계산)','선급비용','보험료',n*9,'다음 회계연도의 보험료를 자산으로 옮겨 이번 해 비용에서 제외합니다.',won(n*12)+' ÷ 12개월 × 9개월 = '+won(n*9)),
+ n=>closingEntry('12월 31일 현재 당기에 발생했지만 아직 받지 못한 이자 '+won(n)+'을 결산에 반영하시오.','미수수익','이자수익',n,'수익은 현금을 받았는지와 관계없이 발생한 회계기간에 인식합니다.','당기 미수이자 '+won(n)+' 전액'),
+ n=>closingEntry('12월분 급여 중 미지급액 '+won(n)+'이 있다. 12월 31일 결산정리분개를 하시오.','급여','미지급비용',n,'이번 회계연도에 발생한 급여를 비용으로 기록하고 아직 지급하지 않은 금액은 부채로 기록합니다.','당기 미지급 급여 '+won(n)+' 전액'),
+ n=>closingEntry('12월 1일에 3개월분 임대료 '+won(n*3)+'을 미리 받고 전액 임대료수익(임대료)으로 처리했다. 12월 말 결산 시 선수수익을 계상하시오. (임대료 계정 사용)','임대료','선수수익',n*2,'다음 회계연도에 제공할 임대용역의 대가는 수익이 아닌 부채입니다.',won(n*3)+' ÷ 3개월 × 2개월 = '+won(n*2)),
+ n=>closingEntry('소모품 계정의 결산 전 잔액은 '+won(n*4)+', 실제 남은 소모품은 '+won(n)+'이다. 사용한 소모품을 비용으로 처리하시오.','소모품비','소모품',n*3,'실제로 사용한 소모품만 당기 비용으로 인식합니다.',won(n*4)+' − '+won(n)+' = '+won(n*3)),
+ n=>closingEntry('당기 소모품 구입액 '+won(n*4)+'을 전액 소모품비로 기록했다. 기말 미사용 소모품 '+won(n)+'을 결산에 반영하시오.','소모품','소모품비',n,'미사용 소모품은 차기에 사용할 자산이므로 비용에서 제외합니다.','기말 미사용액 '+won(n)+'을 자산으로 처리'),
+ n=>closingEntry('결산일 현재 현금과부족 계정의 차변 잔액 '+won(n)+'에 대하여 원인을 확인하지 못했다. 잡손실로 정리하시오.','잡손실','현금과부족',n,'원인이 불분명한 현금 부족액은 결산 시 잡손실로 정리합니다.','현금과부족 차변 잔액 '+won(n)+' 전액'),
+ n=>closingEntry('결산일 현재 현금과부족 계정의 대변 잔액 '+won(n)+'에 대하여 원인을 확인하지 못했다. 잡이익으로 정리하시오.','현금과부족','잡이익',n,'원인이 불분명한 현금 초과액은 결산 시 잡이익으로 정리합니다.','현금과부족 대변 잔액 '+won(n)+' 전액'),
+ n=>closingEntry('1월 1일 취득한 비품의 취득원가는 '+won(n*10)+', 잔존가치는 0원, 내용연수는 5년이다. 정액법으로 당기 감가상각 결산분개를 하시오.','감가상각비','감가상각누계액',n*2,'당기 유형자산 사용분을 감가상각비로 처리합니다.',won(n*10)+' ÷ 5년 = '+won(n*2)),
+ n=>closingEntry('결산일 외상매출금은 '+won(n*100)+'이고 1%의 대손충당금을 설정한다. 기존 잔액은 0원이다. 결산정리분개를 하시오.','대손상각비','대손충당금',n,'기말 회수불능 예상액을 비용과 매출채권 차감계정으로 인식합니다.',won(n*100)+' × 1% = '+won(n))
+ ],
+ 1:[
+ n=>closingEntry('12월 31일 외상매출금 '+won(n*100)+', 대손충당금 설정률 2%, 기존 대손충당금 대변 잔액 '+won(n)+'이다. 추가 설정 결산분개를 하시오.','대손상각비','대손충당금',n,'설정해야 할 금액에서 기존 충당금 잔액을 차감한 부족액만 추가합니다.',won(n*100)+' × 2% − '+won(n)+' = '+won(n)),
+ n=>closingEntry('7월 1일 취득한 기계장치의 취득원가는 '+won(n*20)+', 잔존가치 '+won(n*4)+', 내용연수 4년이다. 정액법·월할 계산으로 당기 감가상각 결산분개를 하시오.','감가상각비','감가상각누계액',n*2,'사용한 기간에 해당하는 감가상각비만 인식합니다.','('+won(n*20)+' − '+won(n*4)+') ÷ 4년 × 6/12 = '+won(n*2)),
+ n=>closingEntry('기계장치 결산 전 장부금액 '+won(n*10)+', 정률법 상각률 20%이다. 당기 1년분 감가상각비 결산분개를 하시오. (잔존가치 제한 없음)','감가상각비','감가상각누계액',n*2,'정률법에서는 상각 전 장부금액에 상각률을 곱합니다.',won(n*10)+' × 20% = '+won(n*2)),
+ n=>closingEntry('4월 1일 취득한 특허권 취득원가 '+won(n*10)+', 잔존가치 0원, 내용연수 5년이다. 정액법·월할 계산하고 특허권을 직접 차감하는 결산분개를 하시오.','무형자산상각비','특허권',n*1.5,'무형자산의 당기 사용분을 상각비로 인식하고 장부금액을 차감합니다.',won(n*10)+' ÷ 5년 × 9/12 = '+won(n*1.5)),
+ n=>closingEntry('기말 상품 원가 '+won(n*8)+', 순실현가능가치 '+won(n*6)+'이다. 기존 상품평가충당금은 없다. 저가법에 따른 결산정리분개를 하시오. (상품평가충당금 계정 사용)','재고자산평가손실','상품평가충당금',n*2,'재고의 회수 예상 가치가 원가보다 낮으므로 차액을 평가손실로 인식합니다.',won(n*8)+' − '+won(n*6)+' = '+won(n*2)),
+ n=>closingEntry('9월 1일 1년치 이자 '+won(n*12)+'을 지급하면서 전액 이자비용으로 처리하였다. 월할 계산하여 12월 말 결산정리분개를 하시오.','선급비용','이자비용',n*8,'다음 해 8개월분의 이자는 이번 해 비용이 아닙니다.',won(n*12)+' ÷ 12개월 × 8개월 = '+won(n*8)),
+ n=>closingEntry('10월 1일 6개월분 임대료 '+won(n*6)+'을 미리 수령하고 전액 임대료로 기록했다. 월할 계산하여 12월 말 결산분개를 하시오. (임대료 계정 사용)','임대료','선수수익',n*3,'다음 회계연도 3개월분을 선수수익으로 돌립니다.',won(n*6)+' ÷ 6개월 × 3개월 = '+won(n*3)),
+ n=>closingEntry('7월 1일 차입금 '+won(n*100)+'을 차입했다. 연이율 4%, 이자는 다음 해 지급하기로 했다. 당기 6개월분 미지급 이자의 결산분개를 하시오.','이자비용','미지급비용',n*2,'당기 경과기간에 발생한 이자를 비용과 부채로 인식합니다.',won(n*100)+' × 4% × 6/12 = '+won(n*2)),
+ n=>closingEntry('10월 1일 시작한 정기예금 원금 '+won(n*200)+', 연이율 6%이다. 이자는 만기에 수령한다. 12월 말 3개월분 미수이자 결산분개를 하시오.','미수수익','이자수익',n*3,'당기에 발생한 이자수익은 현금을 받기 전이라도 인식합니다.',won(n*200)+' × 6% × 3/12 = '+won(n*3)),
+ n=>closingEntry('결산 전 소모품 계정 잔액 '+won(n*7)+' 중 실사한 기말 미사용액은 '+won(n*2)+'이다. 당기 사용분을 결산정리분개 하시오.','소모품비','소모품',n*5,'실제 남은 소모품은 자산으로 유지하고 사용한 부분만 비용으로 인식합니다.',won(n*7)+' − '+won(n*2)+' = '+won(n*5))
+ ]},
+'계정과목':{
+ 2:[
+ ()=>classifications('외상매출금','자산','상품을 외상 판매하고 받을 권리입니다.'),
+ ()=>classifications('외상매입금','부채','상품을 외상 매입하고 지급해야 할 의무입니다.'),
+ ()=>classifications('급여','비용','직원의 근로 대가입니다.'),
+ ()=>classifications('자본금','자본','사업주가 출자한 금액입니다.'),
+ ()=>classifications('이자수익','수익','이자를 받아 발생한 수익입니다.'),
+ ()=>classifications('비품','자산','업무용 집기 등입니다.'),
+ ()=>classifications('미수금','자산','상품 이외 거래에서 아직 받지 못한 금액입니다.'),
+ ()=>classifications('미지급금','부채','상품 이외 거래에서 아직 지급하지 않은 금액입니다.'),
+ ()=>classifications('보험료','비용','보험 서비스를 이용하며 부담하는 비용입니다.'),
+ ()=>classifications('선수금','부채','상품 등을 인도하기 전에 미리 받은 금액입니다.')
+ ],
+ 1:[
+ ()=>choice('공제 가능한 매입세액의 계정과목은?','부가세대급금',['부가세예수금','선수금','미지급금'],'매입세액을 부가세대급금으로 기록합니다.'),
+ ()=>choice('매출 시 거래처로부터 징수한 부가가치세의 계정은?','부가세예수금',['부가세대급금','상품매출','미수금'],'납부할 세액의 성격을 가진 계정입니다.'),
+ ()=>choice('제조 중인 미완성 제품은?','재공품',['제품','상품','원재료'],'제조 과정에 있는 재고자산입니다.'),
+ ()=>choice('제조가 완료되어 판매를 기다리는 물품은?','제품',['재공품','원재료','소모품'],'완성된 생산품입니다.'),
+ ()=>choice('주식 발행가액의 액면 초과분은?','주식발행초과금',['자본금','이익잉여금','잡이익'],'자본잉여금에 해당합니다.'),
+ ()=>choice('법적으로 보호되는 발명의 권리는?','특허권',['비품','토지','상품'],'특허권은 무형자산입니다.'),
+ ()=>choice('매출채권의 회수불능 예상액을 차감 표시하는 계정은?','대손충당금',['감가상각누계액','미지급금','선급금'],'매출채권의 차감 계정입니다.'),
+ ()=>choice('유형자산 상각액을 누적해 차감 표시하는 계정은?','감가상각누계액',['감가상각비','대손충당금','비품'],'감가상각비의 누적액입니다.'),
+ ()=>choice('비품 처분대금이 장부금액을 초과한 금액은?','유형자산처분이익',['상품매출','이자수익','유형자산처분손실'],'유형자산 처분에서 발생한 이익입니다.'),
+ ()=>choice('생산에 사용할 목적으로 보유 중인 재료는?','원재료',['재공품','제품','상품'],'제조에 투입하기 전의 재고입니다.')
+ ]},
+'기출문제':{
+ 2:[
+ ()=>choice('재무상태표의 기본 등식은?','자산 = 부채 + 자본',['자산 = 수익 + 비용','부채 = 자산 + 자본','자본 = 수익 − 비용'],'재무상태표는 자산, 부채, 자본의 관계를 보여 줍니다.'),
+ ()=>choice('자산이 증가하면 어느 쪽에 기록하는가?','차변',['대변','차변과 대변 모두','기록하지 않음'],'자산의 증가는 차변입니다.'),
+ ()=>choice('상품의 외상 판매로 증가하는 채권은?','외상매출금',['외상매입금','미지급금','선수금'],'판매대금을 받을 권리입니다.'),
+ ()=>choice('손익계산서에 표시되는 항목은?','급여',['보통예금','자본금','외상매입금'],'급여는 비용입니다.'),
+ n=>number('자산 '+won(n*8)+', 부채 '+won(n*3)+'일 때 자본은?',n*5,'자산에서 부채를 차감합니다.'),
+ n=>number('매출액 '+won(n*9)+', 매출원가 '+won(n*4)+'일 때 매출총이익은?',n*5,'매출액 − 매출원가입니다.'),
+ n=>number('수익 합계 '+won(n*10)+', 비용 합계 '+won(n*7)+'일 때 당기순이익은?',n*3,'수익에서 비용을 차감합니다.'),
+ ()=>choice('시산표에서 확인할 수 있는 것은?','차변 합계와 대변 합계의 일치',['모든 거래의 누락 여부','모든 계정과목의 정확성','모든 자산의 실제 재고'],'시산표가 일치해도 오류가 있을 수 있습니다.'),
+ ()=>choice('상품을 외상 매입할 때 증가하는 부채는?','외상매입금',['외상매출금','선급금','현금'],'외상매입금은 매입대금 지급의무입니다.'),
+ ()=>choice('부채를 현금으로 갚을 때의 변화는?','자산 감소, 부채 감소',['자산 증가, 부채 증가','자산 증가, 자본 증가','부채 감소, 수익 증가'],'현금과 부채가 함께 감소합니다.')
+ ],
+ 1:[
+ n=>number('공급가액 '+won(n*10)+', 문제에서 정한 부가세율은 10%이다. 공급대가는?',n*11,'공급가액과 부가세를 합합니다.'),
+ n=>number('매출세액 '+won(n*5)+', 공제 가능한 매입세액 '+won(n*2)+'이다. 다른 조정이 없을 때 납부세액은?',n*3,'매출세액에서 공제 매입세액을 뺍니다.'),
+ n=>number('직접재료비 '+won(n*4)+', 직접노무비 '+won(n*3)+', 제조간접비 '+won(n*2)+'이다. 당기 총제조원가는?',n*9,'세 제조원가 요소의 합입니다.'),
+ n=>number('제조간접비 '+won(n*10)+'을 작업시간 비율로 배부한다. 전체 100시간 중 A제품 40시간이라면 배부액은?',n*4,'총 제조간접비의 40%를 배부합니다.'),
+ n=>number('기초제품 '+won(n*2)+', 당기제품제조원가 '+won(n*7)+', 기말제품 '+won(n*3)+'이다. 제품매출원가는?',n*6,'기초제품 + 당기제품제조원가 − 기말제품'),
+ n=>number('비품의 취득원가 '+won(n*8)+', 감가상각누계액 '+won(n*3)+'이다. 장부금액은?',n*5,'취득원가에서 감가상각누계액을 뺍니다.'),
+ ()=>choice('직접재료비에 해당하는 것은?','제품에 직접 사용한 주재료비',['본사 광고비','영업직 급여','본사 임차료'],'생산에 직접 추적할 수 있는 재료비입니다.'),
+ ()=>choice('제조간접비에 해당하는 것은?','공장 기계 감가상각비',['본사 직원 급여','상품 판매 광고비','제품별로 직접 추적되는 주재료비'],'공장에서 발생하는 간접 제조원가입니다.'),
+ ()=>choice('자본잉여금에 해당하는 계정은?','주식발행초과금',['급여','상품매출','외상매입금'],'주식 발행 과정에서 발생한 자본잉여금입니다.'),
+ ()=>choice('재고자산 평가 시 원가보다 순실현가능가치가 낮다면?','순실현가능가치로 평가',['원가보다 높게 평가','항상 판매가격으로 평가','항상 0원 처리'],'저가법 적용 대상 재고자산은 낮은 금액을 적용합니다.')
+ ]}};
+let category='',level=0,questions=[],index=0,score=0,graded=false,accountPool=[];
+let journalHistory=[],wrongIndexes=[],reviewMode=false,reviewPosition=0,retryMode=false;
+let mockHistory=[];
+const wrongStorageKey='accounting-journal-wrong-v1';
+const wrongBank={1:[],2:[]};
+const closingWrongStorageKey='accounting-closing-wrong-v1';
+const closingWrongBank={1:[],2:[]};
+const mockWrongStorageKey='accounting-mock-wrong-v1';
+const mockWrongBank={1:[],2:[]};
+const hasJournalWorkflow=()=>category==='분개'||category==='결산';
+const activeWrongBank=()=>category==='기출문제'?mockWrongBank:category==='결산'?closingWrongBank:wrongBank;
+function validWrong(q){
+ return q&&q.type==='journal'&&typeof q.text==='string'&&typeof q.why==='string'&&['debit','credit'].every(side=>Array.isArray(q[side])&&q[side].length>0&&q[side].every(r=>Array.isArray(r)&&typeof r[0]==='string'&&Number.isSafeInteger(r[1])&&r[1]>0));
+}
+function questionKey(q){return q.type==='journal'?JSON.stringify([q.text,q.debit,q.credit]):JSON.stringify([q.type,q.text,q.correct]);}
+function validMockWrong(q){
+ if(!q||typeof q.text!=='string'||typeof q.why!=='string')return false;
+ if(q.type==='number')return Number.isSafeInteger(q.correct)&&q.correct>=0;
+ return q.type==='choice'&&typeof q.correct==='string'&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(x=>typeof x==='string')&&q.options.includes(q.correct);
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(mockWrongStorageKey)||'{}');
+ for(const grade of [1,2])if(Array.isArray(saved[grade]))mockWrongBank[grade]=saved[grade].filter(validMockWrong);
+}catch(_){}
+try{
+ const saved=JSON.parse(localStorage.getItem(wrongStorageKey)||'{}');
+ for(const grade of [1,2])if(Array.isArray(saved[grade]))wrongBank[grade]=saved[grade].filter(validWrong);
+}catch(_){}
+try{
+ const saved=JSON.parse(localStorage.getItem(closingWrongStorageKey)||'{}');
+ for(const grade of [1,2])if(Array.isArray(saved[grade]))closingWrongBank[grade]=saved[grade].filter(q=>validWrong(q)&&q.closing===true);
+}catch(_){}
+function persistWrong(){try{localStorage.setItem(wrongStorageKey,JSON.stringify(wrongBank));localStorage.setItem(closingWrongStorageKey,JSON.stringify(closingWrongBank));localStorage.setItem(mockWrongStorageKey,JSON.stringify(mockWrongBank));}catch(_){}}
+
+function updateWrongBank(q,correct){
+ const active=activeWrongBank(),list=active[level],key=questionKey(q);
+ if(correct){
+  if(retryMode)active[level]=list.filter(item=>questionKey(item)!==key);
+ }else if(!list.some(item=>questionKey(item)===key))list.push(q);
+ persistWrong();
+}
+function updateWrongButtons(){
+ const active=hasJournalWorkflow()||category==='계정과목'||category==='기출문제';
+ $('journalWrongButtons').hidden=!active;$('wrongLevelHint').hidden=true;
+ if(active)for(const grade of [1,2])$('wrongLevel'+grade).textContent=grade+'급 오답 ('+(category==='계정과목'?accountWrongBank[grade].length:activeWrongBank()[grade].length)+'개)';
+}
+function startWrong(grade){
+ if(category==='계정과목'){startAccountQuiz(grade);return;}
+ if(!hasJournalWorkflow()&&category!=='기출문제')return;
+ if(!activeWrongBank()[grade].length){
+  $('wrongLevelHint').textContent=grade+'급에 저장된 오답이 없습니다.';$('wrongLevelHint').hidden=false;return;
+ }
+ level=grade;retryMode=true;questions=activeWrongBank()[grade].slice();index=0;score=0;graded=false;mockHistory=[];
+ journalHistory=[];wrongIndexes=[];reviewMode=false;reviewPosition=0;
+ $('practiceTitle').textContent=category+' · '+level+'급 오답 다시 풀기';
+ $('mockNote').hidden=category!=='기출문제';showPage('practice');render();
+}
+$('wrongLevel1').onclick=()=>startWrong(1);
+$('wrongLevel2').onclick=()=>startWrong(2);
+$('stopRetry').onclick=()=>{retryMode=false;showPage('levelPage');};
+function generate(cat,grade){
+ const factories=chooseFactories(cat,grade);
+ const amounts=shuffle(Array.from({length:300},(_,i)=>(i+10)*10000));
+ return factories.map((factory,i)=>factory(amounts[i]));
+}
+function showPage(id){
+ for(const page of ['home','levelPage','practice','flashPage','accountQuizPage'])$(page).hidden=page!==id;
+ if(id==='levelPage')updateWrongButtons();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('#home .tile').forEach(button=>button.onclick=()=>{
+ category=button.dataset.name;$('levelTitle').textContent=category;showPage('levelPage');
+});
+$('levelHome').onclick=()=>showPage('home');
+$('back').onclick=()=>showPage('levelPage');
+$('practiceHome').onclick=()=>showPage('home');
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=Number(b.dataset.level);start();});
+function start(){
+ if(category==='계정과목'){startFlash();return;}
+ retryMode=false;questions=generate(category,level);index=0;score=0;graded=false;mockHistory=[];
+ journalHistory=[];wrongIndexes=[];reviewMode=false;reviewPosition=0;
+ accountPool=Array.from(new Set(questions.filter(q=>q.type==='journal').flatMap(q=>[...q.debit,...q.credit].map(row=>row[0])))).sort((a,b)=>a.localeCompare(b,'ko'));
+ $('practiceTitle').textContent=category+' · '+level+'급';
+ $('mockNote').hidden=category!=='기출문제';
+ showPage('practice');render();
+}
+function field(tag,props={}){
+ const el=document.createElement(tag);Object.assign(el,props);return el;
+}
+// Keep Korean IME composition intact; sanitize keyboard input and pasted text.
+function onlyInput(input,kind){
+ let composing=false;
+ const clean=()=>{
+  const value=String(input.value);
+  const filtered=kind==='account'?value.normalize('NFC').replace(/[^\p{L}\p{M}]/gu,''):value.normalize('NFKC').replace(/[^0-9]/g,'');
+  if(value!==filtered)input.value=filtered;
+ };
+ input.addEventListener('compositionstart',()=>{composing=true;});
+ input.addEventListener('compositionend',()=>{composing=false;clean();});
+ input.addEventListener('input',e=>{if(!composing&&!e.isComposing)clean();});
+ input.addEventListener('change',clean);
+}
+function journalColumn(side,lines){
+ const col=field('div');col.append(field('strong',{textContent:side==='debit'?'차변':'대변'}));
+ lines.forEach((_,i)=>{
+  const account=field('input',{type:'text',placeholder:'계정과목 직접 입력',autocomplete:'off',spellcheck:false});account.dataset.side=side;account.dataset.kind='account';account.setAttribute('aria-label',(side==='debit'?'차변':'대변')+' 계정과목 '+(i+1));
+  const input=field('input',{type:'text',inputMode:'numeric',placeholder:'금액 직접 입력 (원)',autocomplete:'off'});input.dataset.side=side;input.dataset.kind='amount';input.setAttribute('aria-label',(side==='debit'?'차변':'대변')+' 금액 '+(i+1));
+  onlyInput(account,'account');onlyInput(input,'amount');
+  const row=field('div',{className:'journalLine'});row.append(account,input);col.append(row);
+ });return col;
+}
+function render(){
+ graded=false;const q=questions[index];$('stopRetry').hidden=!retryMode;$('reviewActions').hidden=true;$('answer').hidden=false;$('restart').hidden=true;$('check').disabled=false;$('next').disabled=true;$('next').textContent=index===questions.length-1?'결과 보기':'다음 문제';
+ $('progress').textContent='문제 '+(index+1)+' / '+questions.length+' · 정답 '+score+'개';
+ $('question').textContent=q.text;$('feedback').textContent='';
+ if(retryMode)$('progress').textContent='오답 다시 풀기 '+(index+1)+' / '+questions.length+' · 남은 오답 '+activeWrongBank()[level].length+'개';
+ $('check').type=q.type==='journal'||category==='기출문제'?'button':'submit';
+ $('instructions').textContent=q.type==='journal'?'계정과목은 글자만, 금액은 숫자만 입력하세요. 모르는 경우 빈칸으로 정답을 확인할 수 있어요.':q.type==='number'?'정답 금액을 숫자로 입력하세요.':'정답을 하나 선택하세요.';
+ const fields=$('fields');fields.replaceChildren();fields.className=q.type==='journal'?'entry':'answerOptions';
+ if(q.type==='journal')fields.append(journalColumn('debit',q.debit),journalColumn('credit',q.credit));
+ if(q.type==='number'){const input=field('input',{type:'number',step:'1',min:'0',required:true,id:'numericAnswer',placeholder:'금액 (원)'});input.setAttribute('aria-label','정답 금액');fields.append(input);}
+ if(q.type==='choice')q.options.forEach((opt,i)=>{
+  const label=field('label',{className:'option'});const r=field('input',{type:'radio',name:'choice',value:opt,required:true});label.append(r,document.createTextNode(opt));fields.append(label);
+ });
+ $('prev').hidden=q.type!=='journal'&&category!=='기출문제';
+ $('prev').disabled=reviewMode?reviewPosition===0:index===0;
+ $('reviewResults').hidden=!reviewMode;
+ if(q.type==='journal')restoreJournalState();
+ else if(category==='기출문제')restoreMockState(q);
+}
+// Normalize standard equivalent account names when grading.
+function normalizeAccount(value){
+ const a=value.normalize('NFKC').replace(/\s+/g,'');
+ const aliases={'부가가치세대급금':'부가세대급금','부가가치세예수금':'부가세예수금','상품매출':'매출','비품감가상각누계액':'감가상각누계액','감가상각누계액(비품)':'감가상각누계액','임대료수익':'임대료','임대수익':'임대료'};
+ return Object.prototype.hasOwnProperty.call(aliases,a)?aliases[a]:a;
+}
+function parseAmount(value){
+ const v=String(value).normalize('NFKC').trim();
+ if(!/^[0-9]+$/.test(v))return NaN;
+ const n=Number(v);return Number.isSafeInteger(n)&&n>0?n:NaN;
+}
+function journalMatches(side,expected){
+ const selected=[...$('fields').querySelectorAll('[data-side="'+side+'"][data-kind="account"]')];
+ const amounts=[...$('fields').querySelectorAll('[data-side="'+side+'"][data-kind="amount"]')];
+ const key=rows=>JSON.stringify(rows.map(([a,n])=>[normalizeAccount(a),n]).sort((a,b)=>a[0].localeCompare(b[0],'ko')||a[1]-b[1]));
+ const rows=selected.map((s,i)=>[s.value,parseAmount(amounts[i].value)]);
+ return rows.every(([a,n])=>a.trim()&&Number.isFinite(n))&&key(rows)===key(expected);
+}
+const accountKinds={
+ '현금':'자산','보통예금':'자산','외상매출금':'자산','비품':'자산','상품':'자산','기계장치':'자산','부가세대급금':'자산','재공품':'자산','원재료':'자산','제품':'자산','특허권':'자산',
+ '외상매입금':'부채','단기차입금':'부채','부가세예수금':'부채',
+ '자본금':'자본','주식발행초과금':'자본','매출':'수익','상품매출':'수익','유형자산처분이익':'수익',
+ '선급비용':'자산','미수수익':'자산','미지급비용':'부채','선수수익':'부채','소모품':'자산','보험료':'비용','소모품비':'비용','임대료':'수익','이자수익':'수익','이자비용':'비용','잡손실':'비용','잡이익':'수익','감가상각비':'비용','무형자산상각비':'비용','재고자산평가손실':'비용',
+ '급여':'비용','임차료':'비용','유형자산처분손실':'비용','대손상각비':'비용'
+};
+function lineReason(account,side,q){
+ const isDebit=side==='debit';
+ if(q&&q.closing){
+  if(account==='감가상각누계액')return '유형자산의 차감계정인 감가상각누계액이 증가하므로 대변에 기록합니다.';
+  if(account==='상품평가충당금'||account==='제품평가충당금')return '재고자산의 차감계정이 증가하므로 대변에 기록합니다.';
+  if(account==='현금과부족')return '기존 현금과부족 잔액을 없애기 위해 반대쪽에 기록합니다.';
+ }
+ if(account==='매입')return '3분법의 상품 매입은 매입계정 차변에 기록합니다.';
+ if(account==='감가상각누계액')return '처분한 비품의 기존 감가상각누계액(자산 차감계정)을 제거하므로 차변에 기록합니다.';
+ if(account==='대손충당금')return '매출채권의 자산 차감계정이 증가하므로 대변에 기록합니다.';
+ const kind=accountKinds[account];
+ if(!kind)return '해당 계정의 변동을 '+(isDebit?'차변':'대변')+'에 기록합니다.';
+ const increasesOnDebit=kind==='자산'||kind==='비용';
+ const increase=isDebit===increasesOnDebit;
+ return kind+(['자산','자본'].includes(kind)?'이 ':'가 ')+(increase?'증가':'감소')+'하므로 '+(isDebit?'차변':'대변')+'에 기록합니다.';
+}
+function calculation(q){
+ if(q.closing&&q.math)return q.math;
+ if(q.practiceMath)return q.practiceMath;
+ const rows=[...q.debit,...q.credit];const get=a=>rows.find(r=>r[0]===a)?.[1];
+ const vatIn=get('부가세대급금'),vatOut=get('부가세예수금');
+ if(vatIn!==undefined||vatOut!==undefined){
+  const tax=vatIn??vatOut,base=tax*10;
+  return '공급가액 '+won(base)+' × 10% = 부가가치세 '+won(tax)+'\n공급대가 = '+won(base)+' + '+won(tax)+' = '+won(base+tax);
+ }
+ const dep=get('감가상각누계액');
+ if(dep!==undefined&&get('비품')!==undefined){
+  const cost=get('비품'),net=cost-dep,cash=get('현금');
+  return '장부금액 = 취득원가 '+won(cost)+' − 감가상각누계액 '+won(dep)+' = '+won(net)+'\n'+(cash>=net?'처분이익 = 처분대금 − 장부금액 = '+won(cash-net):'처분손실 = 장부금액 − 처분대금 = '+won(net-cash));
+ }
+ const premium=get('주식발행초과금');
+ if(premium!==undefined)return '주식발행초과금 = 납입액 '+won(get('보통예금'))+' − 액면총액 '+won(get('자본금'))+' = '+won(premium);
+ if(get('대손충당금')!==undefined)return '문제에서 제시한 부족액 '+won(get('대손충당금'))+'을 추가 설정합니다.';
+ return '문제에 제시된 거래금액 '+won(q.debit[0][1])+'을 차변과 대변에 기록합니다.';
+}
+function journalExplanation(q,d,c){
+ const explain=(side,rows)=>rows.map(([a,n])=>'  · '+a+' '+won(n)+' — '+lineReason(a,side,q)).join('\n');
+ const ds=q.debit.reduce((sum,r)=>sum+r[1],0),cs=q.credit.reduce((sum,r)=>sum+r[1],0);
+ return '채점 결과: 차변 '+(d?'정답':'오답')+' / 대변 '+(c?'정답':'오답')+'\n\n[정답 분개]\n차변\n'+explain('debit',q.debit)+'\n대변\n'+explain('credit',q.credit)+'\n\n[금액 계산]\n'+calculation(q)+'\n\n[핵심 해설]\n'+q.why+'\n차변 합계 '+won(ds)+' = 대변 합계 '+won(cs)+' (대차평형)';
+}
+function journalUserInput(side){
+ const accounts=Array.from($('fields').querySelectorAll('[data-side="'+side+'"][data-kind="account"]'));
+ const amounts=Array.from($('fields').querySelectorAll('[data-side="'+side+'"][data-kind="amount"]'));
+ return accounts.map((a,i)=>{
+  const value=amounts[i]?amounts[i].value:'';
+  const n=parseAmount(value);
+  return (a.value||'(미입력)')+' '+(Number.isFinite(n)?won(n):'(금액 미입력 또는 잘못된 금액)');
+ }).join(' / ');
+}
+function journalFieldValues(){
+ return Array.from($('fields').querySelectorAll('input,select'),x=>x.value);
+}
+function saveJournalDraft(){
+ if(!hasJournalWorkflow()||reviewMode||graded||index>=questions.length)return;
+ journalHistory[index]={values:journalFieldValues(),graded:false};
+}
+function restoreJournalState(){
+ const saved=journalHistory[index];
+ if(saved){
+  $('fields').querySelectorAll('input,select').forEach((el,i)=>{el.value=saved.values[i]??'';});
+  if(saved.graded){
+   graded=true;
+   $('feedback').textContent=saved.feedback;
+   $('fields').querySelectorAll('input,select').forEach(x=>x.disabled=true);
+   $('check').disabled=true;$('next').disabled=false;
+  }
+ }
+ if(reviewMode){
+  $('progress').textContent='오답 '+(reviewPosition+1)+' / '+wrongIndexes.length+' · 원래 '+(index+1)+'번 문제';
+  $('instructions').textContent='틀렸던 답안과 정답 및 해설을 다시 확인해 보세요.';
+  $('check').disabled=true;
+  $('next').textContent=reviewPosition===wrongIndexes.length-1?'결과 보기':'다음 오답';
+  $('next').disabled=false;
+ }
+}
+function mockAnswer(q){
+ if(q.type==='number')return $('numericAnswer').value;
+ const selected=Array.from($('fields').querySelectorAll('input,select')).find(el=>el.checked);
+ return selected?selected.value:'';
+}
+function saveMockDraft(){
+ if(category!=='기출문제'||graded||index>=questions.length)return;
+ mockHistory[index]={answer:mockAnswer(questions[index]),graded:false};
+}
+function restoreMockState(q){
+ const saved=mockHistory[index];if(!saved)return;
+ if(q.type==='number')$('numericAnswer').value=saved.answer;
+ else $('fields').querySelectorAll('input,select').forEach(el=>{el.checked=el.value===saved.answer;});
+ if(saved.graded){
+  graded=true;$('feedback').textContent=saved.feedback;
+  $('fields').querySelectorAll('input,select').forEach(el=>el.disabled=true);
+  $('check').disabled=true;$('next').disabled=false;
+ }
+}
+function showResults(){
+ reviewMode=false;
+ if(retryMode){
+  $('answer').hidden=true;$('progress').textContent='오답 학습 완료';
+  $('question').textContent=questions.length+'문제 중 '+score+'문제 정답!';
+  $('instructions').textContent='';$('feedback').textContent=activeWrongBank()[level].length?'남은 '+level+'급 오답: '+activeWrongBank()[level].length+'개. 급수 선택 화면에서 다시 풀 수 있어요.':'모든 '+level+'급 오답을 해결했습니다!';
+  $('reviewActions').hidden=true;$('restart').hidden=true;$('stopRetry').hidden=false;return;
+ }
+ $('answer').hidden=true;$('progress').textContent='학습 완료';
+ $('question').textContent=questions.length+'문제 중 '+score+'문제 정답!';
+ $('instructions').textContent='';$('feedback').textContent='';$('restart').hidden=false;
+ $('stopRetry').hidden=true;$('reviewActions').hidden=!hasJournalWorkflow()&&category!=='기출문제';
+ if(category==='기출문제'){
+  const count=mockWrongBank[level].length;
+  $('wrongReview').textContent='오답 다시 풀기 ('+count+'개)';$('wrongReview').disabled=count===0;
+ }
+ if(hasJournalWorkflow()){
+  wrongIndexes=journalHistory.reduce((arr,h,i)=>{if(h&&h.graded&&!h.correct)arr.push(i);return arr;},[]);
+  $('wrongReview').textContent='오답 확인 ('+wrongIndexes.length+'개)';
+  $('wrongReview').disabled=wrongIndexes.length===0;
+  if(wrongIndexes.length===0)$('feedback').textContent='모든 문제를 맞혔습니다! 복습할 오답이 없습니다.';
+ }
+}
+$('prev').onclick=()=>{
+ if(category==='기출문제'){if(index===0)return;saveMockDraft();index--;render();return;}
+ if(!hasJournalWorkflow())return;
+ if(reviewMode){if(reviewPosition===0)return;index=wrongIndexes[--reviewPosition];render();return;}
+ if(index===0)return;
+ saveJournalDraft();index--;render();
+};
+$('wrongReview').onclick=()=>{
+ if(category==='기출문제'){if(mockWrongBank[level].length)startWrong(level);return;}
+ if(!hasJournalWorkflow()||wrongIndexes.length===0)return;
+ reviewMode=true;reviewPosition=0;index=wrongIndexes[0];render();
+};
+$('reviewResults').onclick=showResults;
+function finishGrade(correct,solution,q){
+ if(correct)score++;
+ $('feedback').textContent=(correct?'정답입니다!':'오답입니다.')+'\n'+solution+(q.type==='journal'?'':'\n'+q.why);
+ $('progress').textContent='문제 '+(index+1)+' / '+questions.length+' · 정답 '+score+'개';
+ $('fields').querySelectorAll('input,select').forEach(x=>x.disabled=true);
+ $('check').disabled=true;$('next').disabled=false;graded=true;
+ if(category==='기출문제'){
+  updateWrongBank(q,correct);
+  if(retryMode){
+   $('progress').textContent='오답 다시 풀기 '+(index+1)+' / '+questions.length+' · 남은 오답 '+mockWrongBank[level].length+'개';
+   $('feedback').textContent+='\n\n'+(correct?'이 문제를 오답 목록에서 제거했습니다.':'이 문제는 오답 목록에 유지됩니다.');
+  }
+  mockHistory[index]={answer:mockAnswer(q),graded:true,feedback:$('feedback').textContent};
+ }
+ if(q.type==='journal'){
+  journalHistory[index]={values:journalFieldValues(),graded:true,correct,feedback:$('feedback').textContent};
+  updateWrongBank(q,correct);
+  if(retryMode){
+   $('progress').textContent='오답 다시 풀기 '+(index+1)+' / '+questions.length+' · 남은 오답 '+activeWrongBank()[level].length+'개';
+   $('feedback').textContent+='\n\n'+(correct?'이 문제를 오답 목록에서 제거했습니다.':'이 문제는 오답 목록에 유지됩니다.');
+   journalHistory[index].feedback=$('feedback').textContent;
+  }
+ }
+}
+function gradeJournal(){
+ if(graded)return;
+ const q=questions[index];if(!q||q.type!=='journal')return;
+ try{
+  const d=journalMatches('debit',q.debit),c=journalMatches('credit',q.credit);
+  const solution='[내가 입력한 답안]\n차변: '+journalUserInput('debit')+'\n대변: '+journalUserInput('credit')+'\n\n'+journalExplanation(q,d,c);
+  finishGrade(d&&c,solution,q);
+  try{if(typeof $('feedback').scrollIntoView==='function')$('feedback').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(_){}
+ }catch(error){
+  console.error('분개 채점 오류',error);
+  $('feedback').textContent='정답을 확인하는 중 오류가 발생했습니다. 다시 정답 확인 버튼을 눌러 주세요.';
+  $('check').disabled=false;graded=false;
+ }
+}
+// Grade the selected answer directly, even when form submission is blocked in a preview.
+function gradeOtherQuestion(){
+ if(graded)return;
+ const q=questions[index];if(!q||q.type==='journal')return;
+ let correct=false,solution='';
+ if(q.type==='number'){
+  const entry=$('numericAnswer');
+  const raw=String(entry.value).trim();const n=Number(raw);
+  if(!raw||!Number.isSafeInteger(n)||n<0){$('feedback').textContent='정답 금액을 숫자로 입력해 주세요.';return;}
+  correct=n===q.correct;solution='정답: '+won(q.correct);
+ }else if(q.type==='choice'){
+  const options=Array.from($('fields').querySelectorAll('input,select'));
+  const selected=options.find(input=>input.checked);
+  if(!selected){$('feedback').textContent='정답을 하나 선택해 주세요.';return;}
+  correct=selected.value===q.correct;solution='정답: '+q.correct;
+ }else return;
+ finishGrade(correct,solution,q);
+}
+$('check').addEventListener('click',e=>{
+ const q=questions[index];if(!q)return;
+ if(q.type==='journal'){e.preventDefault();gradeJournal();}
+ else if(category==='기출문제'){e.preventDefault();gradeOtherQuestion();}
+});
+$('answer').addEventListener('submit',e=>{
+ e.preventDefault();if(graded)return;const q=questions[index];if(!q)return;
+ if(q.type==='journal'){gradeJournal();return;}
+ gradeOtherQuestion();
+});
+$('next').onclick=()=>{
+ if(!graded)return;
+ if(reviewMode){
+  if(++reviewPosition<wrongIndexes.length){index=wrongIndexes[reviewPosition];render();return;}
+  showResults();return;
+ }
+ if(++index<questions.length){render();return;}
+ showResults();
+};
+$('restart').onclick=start;
+
+const flashDecks={
+2:[
+ ['외상매출금','자산','상품을 외상으로 판매하고 아직 받지 못한 판매대금입니다.','상품 100,000원을 외상으로 판매했다. (3분법)','외상매출금 100,000원','매출 100,000원'],
+ ['외상매입금','부채','상품을 외상으로 구매하고 아직 지급하지 않은 대금입니다.','상품을 100,000원에 외상 매입했다. (3분법)','매입 100,000원','외상매입금 100,000원'],
+ ['급여','비용','직원에게 지급하는 근로의 대가입니다.','직원 급여 300,000원을 현금으로 지급했다.','급여 300,000원','현금 300,000원'],
+ ['자본금','자본','개인기업의 사업주가 출자하거나 주식회사가 주식 액면액 등을 자본으로 계상한 금액입니다.','개인기업을 시작하며 현금 500,000원을 출자했다.','현금 500,000원','자본금 500,000원'],
+ ['이자수익','수익','예금이나 대여금 등에 대해 발생한 이자입니다.','예금 이자 20,000원을 보통예금으로 받았다.','보통예금 20,000원','이자수익 20,000원'],
+ ['비품','자산','업무에 지속적으로 사용하는 책상, 의자 등 집기입니다.','업무용 책상 200,000원을 현금으로 샀다. (비품 처리)','비품 200,000원','현금 200,000원'],
+ ['미수금','자산','상품 매매 이외의 거래에서 아직 받지 못한 대금입니다.','장부금액 150,000원인 비품을 같은 금액에 외상 처분했다. (누계액 없음, 부가세 생략)','미수금 150,000원','비품 150,000원'],
+ ['미지급금','부채','상품 매매 이외의 거래에서 아직 지급하지 않은 대금입니다.','업무용 비품 100,000원을 외상으로 구입했다.','비품 100,000원','미지급금 100,000원'],
+ ['보험료','비용','보험 서비스를 이용하며 부담하는 당기 비용입니다.','이번 달 보험료 50,000원을 현금으로 지급했다.','보험료 50,000원','현금 50,000원'],
+ ['선수금','부채','상품을 인도하거나 용역을 제공하기 전에 받은 대금입니다.','상품 주문을 받고 계약금 30,000원을 현금으로 받았다.','현금 30,000원','선수금 30,000원']
+],
+1:[
+ ['부가세대급금','자산','공제 가능한 매입 부가가치세를 기록하는 계정입니다.','상품 공급가액 100,000원, 부가세 10,000원을 외상 매입했다. (상품계정, 전액 공제 가능)','상품 100,000원 / 부가세대급금 10,000원','외상매입금 110,000원'],
+ ['부가세예수금','부채','과세 매출과 함께 거래처로부터 징수한 부가가치세를 기록합니다.','상품 공급가액 100,000원, 부가세 10,000원을 외상 판매했다. (매출원가 분개 생략)','외상매출금 110,000원','상품매출 100,000원 / 부가세예수금 10,000원'],
+ ['재공품','자산','제조 과정에 있어 아직 완성되지 않은 제품의 원가입니다.','원재료 80,000원을 생산에 직접 투입했다.','재공품 80,000원','원재료 80,000원'],
+ ['제품','자산','제조가 완료되어 판매를 기다리는 물품입니다.','제조를 완료한 제품 원가 200,000원을 제품으로 대체했다.','제품 200,000원','재공품 200,000원'],
+ ['주식발행초과금','자본잉여금','주식을 액면금액보다 높은 가격으로 발행했을 때의 초과액입니다.','액면총액 100,000원인 주식을 150,000원에 발행하고 보통예금으로 받았다.','보통예금 150,000원','자본금 100,000원 / 주식발행초과금 50,000원'],
+ ['특허권','무형자산','법적으로 보호되는 발명에 대한 권리입니다.','특허권 500,000원을 취득하고 보통예금으로 지급했다. (부가세 생략)','특허권 500,000원','보통예금 500,000원'],
+ ['대손충당금','자산 차감계정','매출채권의 회수불능 예상액을 차감하여 표시합니다.','결산 시 대손충당금 부족액 20,000원을 추가 설정했다.','대손상각비 20,000원','대손충당금 20,000원'],
+ ['감가상각누계액','자산 차감계정','유형자산에 대해 지금까지 인식한 감가상각비 누적액입니다.','결산 시 비품 감가상각비 50,000원을 인식했다.','감가상각비 50,000원','감가상각누계액 50,000원'],
+ ['유형자산처분이익','수익','유형자산 처분대금이 처분 시점 장부금액을 초과하는 금액입니다.','취득원가 300,000원, 누계액 100,000원인 비품을 250,000원에 현금 처분했다. (부가세 생략)','현금 250,000원 / 감가상각누계액 100,000원','비품 300,000원 / 유형자산처분이익 50,000원'],
+ ['원재료','자산','제품을 제조하기 위해 보유하는 생산 재료입니다.','생산용 원재료 100,000원을 현금 구입했다. (부가세 생략)','원재료 100,000원','현금 100,000원']
+]};
+// Extra cards use original examples and the same card format as the existing deck.
+const basicExtra=[
+ ['현금','자산','지폐·주화 등 즉시 지급할 수 있는 돈입니다.','은행에서 보통예금 100,000원을 현금으로 인출했다.','현금 100,000원','보통예금 100,000원'],
+ ['보통예금','자산','은행에 예금한 돈으로 필요할 때 인출할 수 있습니다.','현금 200,000원을 은행 보통예금에 입금했다.','보통예금 200,000원','현금 200,000원'],
+ ['당좌예금','자산','수표를 발행해 지급하는 데 사용하는 은행 예금입니다.','현금 300,000원을 당좌예금에 입금했다.','당좌예금 300,000원','현금 300,000원'],
+ ['받을어음','자산','상품 판매대금으로 받은 약속어음 등 받을 권리입니다.','외상매출금 200,000원을 거래처 발행 약속어음으로 받았다.','받을어음 200,000원','외상매출금 200,000원'],
+ ['단기대여금','자산','1년 이내 회수하기로 하고 빌려준 돈입니다.','거래처에 현금 500,000원을 6개월간 빌려주었다.','단기대여금 500,000원','현금 500,000원'],
+ ['선급금','자산','상품 등을 받기 전에 미리 지급한 계약금입니다.','상품 주문 계약금 100,000원을 현금 지급했다.','선급금 100,000원','현금 100,000원'],
+ ['선급비용','자산','미리 지급했으나 차기 회계기간에 해당하는 비용입니다.','결산 시 내년도에 해당하는 보험료 100,000원을 이연했다.','선급비용 100,000원','보험료 100,000원'],
+ ['미수수익','자산','이미 발생한 수익 중 아직 받지 못한 금액입니다.','결산 시 당기에 발생한 미수이자 30,000원을 기록했다.','미수수익 30,000원','이자수익 30,000원'],
+ ['상품','재고자산','판매할 목적으로 구매한 물품입니다.','상품 300,000원을 현금 구매했다. (계속기록법)','상품 300,000원','현금 300,000원'],
+ ['소모품','자산','아직 사용하지 않은 사무용 소모성 물품입니다.','사무용품 30,000원을 구입하여 자산으로 처리했다.','소모품 30,000원','현금 30,000원'],
+ ['토지','유형자산','영업 활동 등에 사용하는 땅입니다.','사업용 토지 5,000,000원을 보통예금으로 구입했다. (관련 부대비용 없음)','토지 5,000,000원','보통예금 5,000,000원'],
+ ['건물','유형자산','업무에 사용하는 사무실·창고 등의 건축물입니다.','업무용 창고 건물 8,000,000원을 보통예금으로 구입했다. (부가세 생략)','건물 8,000,000원','보통예금 8,000,000원'],
+ ['차량운반구','유형자산','업무에 사용하는 자동차 등의 운반 수단입니다.','업무용 차량 4,000,000원을 보통예금으로 구입했다. (부가세 생략)','차량운반구 4,000,000원','보통예금 4,000,000원'],
+ ['감가상각누계액','자산 차감계정','유형자산의 감가상각비가 누적된 금액입니다.','결산 시 비품 감가상각비 100,000원을 기록했다.','감가상각비 100,000원','감가상각누계액 100,000원'],
+ ['대손충당금','자산 차감계정','채권에서 예상 회수불능액을 차감하는 계정입니다.','결산 시 매출채권의 대손충당금 부족액 40,000원을 추가 설정했다.','대손상각비 40,000원','대손충당금 40,000원'],
+ ['지급어음','부채','상품 등의 매입대금으로 발행한 약속어음입니다.','외상매입금 300,000원을 약속어음을 발행하여 지급했다.','외상매입금 300,000원','지급어음 300,000원'],
+ ['단기차입금','부채','결산일 기준 1년 이내 상환할 차입금입니다.','은행에서 6개월 만기로 800,000원을 빌려 보통예금에 입금했다.','보통예금 800,000원','단기차입금 800,000원'],
+ ['장기차입금','부채','상환기한이 결산일 기준 1년을 초과하는 차입금입니다.','2년 후 일시 상환할 차입금 1,000,000원을 빌려 보통예금에 입금했다.','보통예금 1,000,000원','장기차입금 1,000,000원'],
+ ['미지급비용','부채','당기에 발생했으나 아직 지급하지 않은 비용입니다.','결산 시 당기에 발생한 미지급 이자 40,000원을 기록했다.','이자비용 40,000원','미지급비용 40,000원'],
+ ['선수수익','부채','먼저 받은 금액 중 차기 회계기간의 수익입니다.','결산 시 미리 받은 임대료 중 차기분 200,000원을 이연했다.','임대료 200,000원','선수수익 200,000원'],
+ ['예수금','부채','타인에게 지급할 목적으로 일시적으로 받아 보관한 돈입니다.','직원 급여 500,000원 중 원천징수액 30,000원을 차감한 나머지를 현금 지급했다.','급여 500,000원','현금 470,000원 / 예수금 30,000원'],
+ ['매출','수익','상품 판매 등에서 발생하는 영업수익입니다.','상품 200,000원을 현금 판매했다. (3분법)','현금 200,000원','매출 200,000원'],
+ ['매입','재고 관련 계정','3분법에서 당기 상품 구입액을 기록하는 계정입니다.','상품 250,000원을 현금 구매했다. (3분법)','매입 250,000원','현금 250,000원'],
+ ['임차료','비용','다른 사람의 건물·물건을 빌려 사용하는 대가입니다.','이번 달 사무실 임차료 200,000원을 현금 지급했다.','임차료 200,000원','현금 200,000원'],
+ ['이자비용','비용','차입금 등에 대해 부담하는 이자입니다.','차입금 이자 30,000원을 보통예금에서 지급했다.','이자비용 30,000원','보통예금 30,000원'],
+ ['소모품비','비용','업무에 사용한 소모품의 비용입니다.','사무용 소모품을 50,000원에 구입하여 즉시 사용했다.','소모품비 50,000원','현금 50,000원'],
+ ['감가상각비','비용','유형자산의 취득원가 중 당기 사용분입니다.','결산 시 업무용 차량 감가상각비 100,000원을 인식했다.','감가상각비 100,000원','감가상각누계액 100,000원'],
+ ['대손상각비','비용','매출채권의 회수불능 예상액 등을 비용 처리하는 계정입니다.','결산 시 외상매출금에 대한 충당금 50,000원을 추가 설정했다.','대손상각비 50,000원','대손충당금 50,000원'],
+ ['수도광열비','비용','사무실의 전기·수도·가스 등 사용료입니다.','사무실 전기요금 80,000원을 현금으로 지급했다.','수도광열비 80,000원','현금 80,000원'],
+ ['통신비','비용','전화, 인터넷 등의 통신 서비스 비용입니다.','사무실 전화요금 40,000원을 보통예금에서 지급했다.','통신비 40,000원','보통예금 40,000원']
+];
+const advancedExtra=[
+ ['현금과부족','임시계정','현금 실사액과 장부액의 차이를 원인이 밝혀질 때까지 기록합니다.','현금 실사액이 장부보다 20,000원 부족하고 원인을 모른다.','현금과부족 20,000원','현금 20,000원'],
+ ['가지급금','임시 자산','지급하였으나 용도나 금액이 확정되지 않은 금액입니다.','직원 출장비로 100,000원을 먼저 지급했고 정산 전이다.','가지급금 100,000원','현금 100,000원'],
+ ['가수금','임시 부채','받았으나 성격이 아직 확인되지 않은 금액입니다.','원인 미상의 200,000원이 보통예금에 입금되었다.','보통예금 200,000원','가수금 200,000원'],
+ ['단기금융상품','유동자산','만기가 가까운 정기예금 등 단기 금융상품입니다.','6개월 만기 정기예금 500,000원에 가입했다.','단기금융상품 500,000원','보통예금 500,000원'],
+ ['단기매매증권','유동자산','단기 매매차익을 목적으로 취득한 유가증권입니다.','단기 시세차익 목적으로 상장주식 300,000원을 매입했다.','단기매매증권 300,000원','보통예금 300,000원'],
+ ['장기금융상품','비유동자산','만기가 1년을 초과하는 금융상품입니다.','3년 만기 정기예금 1,000,000원에 가입했다.','장기금융상품 1,000,000원','보통예금 1,000,000원'],
+ ['장기대여금','비유동자산','1년을 초과하여 회수하기로 하고 대여한 돈입니다.','거래처에 2년 만기로 1,000,000원을 대여했다.','장기대여금 1,000,000원','보통예금 1,000,000원'],
+ ['임차보증금','비유동자산','임대차 종료 시 돌려받을 보증금입니다.','사무실 임대차 보증금 2,000,000원을 지급했다.','임차보증금 2,000,000원','보통예금 2,000,000원'],
+ ['임대보증금','부채','임대차 종료 시 임차인에게 반환할 보증금입니다.','임차인에게 보증금 2,000,000원을 받았다.','보통예금 2,000,000원','임대보증금 2,000,000원'],
+ ['기계장치','유형자산','제품 생산에 사용하는 기계나 설비입니다.','생산용 기계 2,000,000원을 보통예금으로 구입했다. (부가세 생략)','기계장치 2,000,000원','보통예금 2,000,000원'],
+ ['건설중인자산','유형자산','아직 완성되지 않아 사용하지 못하는 유형자산의 원가입니다.','신축 공장 공사 기성금 2,000,000원을 지급했다. (부가세 생략)','건설중인자산 2,000,000원','보통예금 2,000,000원'],
+ ['구축물','유형자산','울타리·도로 등 토지에 설치한 구조물입니다.','공장 울타리 설치 비용 400,000원을 지급했다. (구축물로 처리)','구축물 400,000원','보통예금 400,000원'],
+ ['공구와기구','유형자산','여러 회계기간에 걸쳐 사용하는 작업용 공구 및 기구입니다.','생산용 공구를 300,000원에 구입하여 자산 처리했다.','공구와기구 300,000원','현금 300,000원'],
+ ['소프트웨어','무형자산','장기간 사용하기 위해 취득한 프로그램의 권리입니다.','업무용 소프트웨어 사용권을 600,000원에 취득했다. (무형자산 처리)','소프트웨어 600,000원','보통예금 600,000원'],
+ ['상표권','무형자산','상표의 독점적 사용 권리입니다.','상표권을 500,000원에 취득했다. (부가세 생략)','상표권 500,000원','보통예금 500,000원'],
+ ['개발비','무형자산','자산 인식 요건을 충족한 개발 단계 지출입니다.','무형자산 인식 요건을 충족한 개발비 400,000원을 지급했다.','개발비 400,000원','보통예금 400,000원'],
+ ['무형자산상각비','비용','무형자산 원가를 내용연수 동안 배분한 당기 비용입니다.','결산 시 특허권 상각비 100,000원을 직접 차감했다.','무형자산상각비 100,000원','특허권 100,000원'],
+ ['상품평가충당금','자산 차감계정','상품의 가치 하락을 반영해 차감하는 평가계정입니다.','결산 시 상품 평가손실 100,000원을 충당금 방식으로 반영했다.','재고자산평가손실 100,000원','상품평가충당금 100,000원'],
+ ['재고자산평가손실','비용','재고의 순실현가능가치가 원가보다 낮아 발생하는 손실입니다.','결산 시 상품 가치가 60,000원 하락하여 충당금 설정했다.','재고자산평가손실 60,000원','상품평가충당금 60,000원'],
+ ['유형자산처분손실','비용','유형자산 처분대금이 장부금액보다 부족한 금액입니다.','장부금액 200,000원, 누계액 없는 비품을 150,000원에 현금 처분했다. (부가세 생략)','현금 150,000원 / 유형자산처분손실 50,000원','비품 200,000원'],
+ ['단기매매증권처분이익','수익','단기매매증권 처분액이 장부금액보다 큰 차액입니다.','장부금액 100,000원인 단기매매증권을 120,000원에 처분했다.','보통예금 120,000원','단기매매증권 100,000원 / 단기매매증권처분이익 20,000원'],
+ ['단기매매증권처분손실','비용','단기매매증권 처분액이 장부금액보다 작은 차액입니다.','장부금액 100,000원인 단기매매증권을 80,000원에 처분했다.','보통예금 80,000원 / 단기매매증권처분손실 20,000원','단기매매증권 100,000원'],
+ ['단기매매증권평가이익','수익','기말 현재 단기매매증권의 공정가치가 장부금액보다 상승한 차액입니다.','결산 시 단기매매증권 가치가 30,000원 상승했다.','단기매매증권 30,000원','단기매매증권평가이익 30,000원'],
+ ['단기매매증권평가손실','비용','기말 현재 단기매매증권의 공정가치가 장부금액보다 하락한 차액입니다.','결산 시 단기매매증권 가치가 20,000원 하락했다.','단기매매증권평가손실 20,000원','단기매매증권 20,000원'],
+ ['유동성장기부채','유동부채','장기채무 중 결산일 이후 1년 이내 상환할 부분입니다.','결산 시 장기차입금 중 500,000원이 1년 이내 만기가 된다.','장기차입금 500,000원','유동성장기부채 500,000원'],
+ ['퇴직급여','비용','직원의 퇴직급여에 대한 당기 비용입니다.','직원 퇴직금 300,000원을 지급했다. (충당부채 없다고 가정)','퇴직급여 300,000원','보통예금 300,000원'],
+ ['퇴직급여충당부채','비유동부채','직원에게 지급할 예상 퇴직급여를 인식한 부채입니다.','결산 시 퇴직급여충당부채 부족액 200,000원을 추가 설정했다.','퇴직급여 200,000원','퇴직급여충당부채 200,000원'],
+ ['자기주식','자본 차감계정','회사가 취득한 자기 회사의 주식입니다.','자기주식 300,000원을 보통예금으로 취득했다.','자기주식 300,000원','보통예금 300,000원'],
+ ['미처분이익잉여금','자본','이익잉여금 중 아직 처분되지 않은 누적 금액입니다.','결산 후 당기순이익 200,000원을 미처분이익잉여금으로 대체했다.','손익 200,000원','미처분이익잉여금 200,000원'],
+ ['이익준비금','이익잉여금','이익잉여금에서 적립한 법정 준비금입니다.','이익잉여금 처분 시 이익준비금 50,000원을 적립했다.','미처분이익잉여금 50,000원','이익준비금 50,000원'],
+ ['미지급배당금','부채','배당이 확정되었으나 아직 지급하지 않은 금액입니다.','주주총회에서 현금배당 100,000원이 확정되었다.','미처분이익잉여금 100,000원','미지급배당금 100,000원'],
+ ['상품매출','수익','상품 판매로 발생한 영업수익입니다.','상품을 250,000원에 현금 판매했다. (매출원가와 부가세 분개 생략)','현금 250,000원','상품매출 250,000원'],
+ ['제품매출','수익','제조한 제품을 판매하여 발생한 수익입니다.','제품을 300,000원에 외상 판매했다. (매출원가와 부가세 분개 생략)','외상매출금 300,000원','제품매출 300,000원'],
+ ['상품매출원가','비용','판매된 상품의 취득원가입니다.','계속기록법에서 판매한 상품의 원가 100,000원을 대체했다.','상품매출원가 100,000원','상품 100,000원'],
+ ['제품매출원가','비용','판매된 제품의 제조원가입니다.','판매한 제품 원가 150,000원을 대체했다.','제품매출원가 150,000원','제품 150,000원'],
+ ['매출환입및에누리','수익 차감계정','반품 또는 가격 인하에 따라 매출을 감소시키는 계정입니다.','외상판매한 상품의 판매액 중 30,000원을 에누리했다. (별도 계정 사용, 부가세 생략)','매출환입및에누리 30,000원','외상매출금 30,000원'],
+ ['매입환출및에누리','매입 차감계정','구입 상품의 반품 또는 에누리로 매입액을 감소시키는 계정입니다.','외상매입한 상품의 가격을 20,000원 깎았다. (3분법 별도 계정, 부가세 생략)','외상매입금 20,000원','매입환출및에누리 20,000원'],
+ ['임대료','수익','건물 등을 빌려주고 얻는 임대 수익입니다.','이번 달 사무실 임대료 100,000원을 받았다. (부가세 생략)','현금 100,000원','임대료 100,000원'],
+ ['잡이익','수익','주된 영업과 관련 없는 소액의 기타 수익입니다.','결산 시 원인 불명의 현금과부족 대변 잔액 10,000원을 정리했다.','현금과부족 10,000원','잡이익 10,000원'],
+ ['잡손실','비용','주된 영업과 관련 없는 소액의 기타 손실입니다.','결산 시 원인 불명의 현금과부족 차변 잔액 10,000원을 정리했다.','잡손실 10,000원','현금과부족 10,000원'],
+ ['기부금','비용','대가 없이 외부에 제공한 재산의 비용입니다.','공익단체에 현금 50,000원을 기부했다.','기부금 50,000원','현금 50,000원'],
+ ['광고선전비','비용','제품 또는 기업을 홍보하기 위한 비용입니다.','온라인 광고비 100,000원을 현금으로 지급했다.','광고선전비 100,000원','현금 100,000원'],
+ ['여비교통비','비용','출장이나 업무 이동에 사용한 비용입니다.','직원 출장 교통비 30,000원을 지급했다.','여비교통비 30,000원','현금 30,000원'],
+ ['운반비','비용','상품 판매 후 배송 등 운반에 지출한 비용입니다.','판매한 상품 배송비 20,000원을 현금으로 지급했다.','운반비 20,000원','현금 20,000원'],
+ ['수선비','비용','자산을 원래 상태로 유지하기 위한 수리비입니다.','사무실 집기 단순 수리비 40,000원을 지급했다.','수선비 40,000원','현금 40,000원'],
+ ['복리후생비','비용','종업원의 복지를 위해 지출하는 비용입니다.','직원 식대 지원 비용 50,000원을 지급했다.','복리후생비 50,000원','현금 50,000원'],
+ ['지급수수료','비용','외부 서비스 이용 대가로 지급한 수수료입니다.','은행 송금 수수료 10,000원을 지급했다.','지급수수료 10,000원','보통예금 10,000원'],
+ ['세금과공과','비용','업무 관련 세금이나 공과금 중 비용으로 처리하는 금액입니다.','업무용 건물 재산세 60,000원을 지급했다.','세금과공과 60,000원','보통예금 60,000원'],
+ ['기업업무추진비','비용','거래 관계를 위한 접대 등 업무상 지출입니다.','거래처 접대 식사비 80,000원을 현금 지급했다.','기업업무추진비 80,000원','현금 80,000원'],
+ ['차량유지비','비용','업무용 차량의 연료비·유지비 등입니다.','업무용 차량 주유비 50,000원을 지급했다. (부가세 생략)','차량유지비 50,000원','현금 50,000원'],
+ ['교육훈련비','비용','임직원의 업무 역량 향상을 위한 교육 비용입니다.','직원 직무 교육비 100,000원을 지급했다.','교육훈련비 100,000원','현금 100,000원'],
+ ['도서인쇄비','비용','업무 관련 도서와 인쇄물의 비용입니다.','업무용 자료 인쇄비 20,000원을 지급했다.','도서인쇄비 20,000원','현금 20,000원'],
+ ['외주가공비','제조원가','제품의 가공공정을 외부 업체에 맡긴 대가입니다.','생산 공정 일부를 외주에 맡기고 가공비 200,000원을 지급했다.','외주가공비 200,000원','보통예금 200,000원'],
+ ['원재료비','제조원가','제품을 만드는 데 소비한 원재료의 원가입니다.','원재료 100,000원을 생산에 사용했다. (원재료비 계정 사용)','원재료비 100,000원','원재료 100,000원'],
+ ['임금','제조원가','생산직 직원에게 지급하는 근로 대가입니다.','공장 생산직 임금 200,000원을 현금 지급했다.','임금 200,000원','현금 200,000원'],
+ ['잡급','제조원가 또는 비용','일시적으로 고용한 근로자에게 지급하는 보수입니다.','공장에서 일용직 근로자에게 잡급 100,000원을 현금 지급했다.','잡급 100,000원','현금 100,000원'],
+ ['연구비','비용','자산 인식 요건을 충족하지 않는 연구 단계 지출입니다.','신제품 연구 단계에서 연구비 150,000원을 지급했다.','연구비 150,000원','보통예금 150,000원'],
+ ['경상연구개발비','비용','무형자산 인식 요건을 충족하지 못한 경상적인 연구개발 지출입니다.','자산요건을 충족하지 못한 개발 관련 경상 지출 100,000원을 지급했다.','경상연구개발비 100,000원','현금 100,000원'],
+ ['선납세금','자산','당기 법인세 등 확정 전에 미리 납부한 세액입니다.','법인세 중간예납세액 100,000원을 보통예금으로 납부했다.','선납세금 100,000원','보통예금 100,000원'],
+ ['배당금수익','수익','보유 주식에 대하여 받는 배당 수익입니다.','보유 주식에 대한 현금배당 30,000원을 입금받았다.','보통예금 30,000원','배당금수익 30,000원']
+];
+flashDecks[2].push(...basicExtra);
+flashDecks[1]=Array.from(new Map([...flashDecks[2],...flashDecks[1],...advancedExtra].map(card=>[card[0],card])).values());
+function scaleWonText(text,factor){return text.replace(/([0-9][0-9,]*)원/g,(_,digits)=>won(Math.round(Number(digits.replace(/,/g,''))*factor)));}
+function scaleRows(text,factor){
+ return text.split(' / ').map(row=>{
+  const m=row.match(/^(.*?)\s+([0-9][0-9,]*)원$/);
+  return [m[1],Math.round(Number(m[2].replace(/,/g,''))*factor)];
+ });
+}
+function cardJournal(card,n){
+ const factor=n/100000;
+ const debit=scaleRows(card[4],factor),credit=scaleRows(card[5],factor);
+ let prompt=scaleWonText(card[3],factor);
+ for(const account of ['현금','보통예금']){
+  if(debit.some(r=>r[0]===account)&&!prompt.includes(account))prompt+=' (수령액은 '+account+'으로 처리)';
+  if(credit.some(r=>r[0]===account)&&!prompt.includes(account))prompt+=' (지급액은 '+account+'으로 처리)';
+ }
+ const q=journal(prompt+' 분개하시오.',debit,credit,card[2]);
+ q.practiceMath='차변 합계 = '+won(debit.reduce((sum,row)=>sum+row[1],0))+' / 대변 합계 = '+won(credit.reduce((sum,row)=>sum+row[1],0));
+ return q;
+}
+const closingExamples=card=>/결산|기말|이익잉여금 처분/.test(card[3]);
+const journalExamples=card=>!closingExamples(card)&&!['직접재료비','직접노무비','제조간접비'].includes(card[0]);
+function closeFromCard(card,n){
+ const q=cardJournal(card,n);q.closing=true;q.math=q.practiceMath;delete q.practiceMath;return q;
+}
+// New transactions and definitions add question types rather than merely changing amounts.
+for(const grade of [1,2]){
+ const deck=flashDecks[grade];
+ const unique=new Map();
+ for(const card of deck.filter(journalExamples))unique.set([card[3],card[4],card[5]].join('|'),card);
+ bank['분개'][grade].push(...Array.from(unique.values(),card=>n=>cardJournal(card,n)));
+ bank['기출문제'][grade].push(...deck.map(card=>()=>{
+  const alternatives=shuffle(deck.filter(c=>c[0]!==card[0]).map(c=>c[0])).slice(0,3);
+  return choice(card[2]+' 해당하는 계정과목은?',card[0],alternatives,card[2]+' (예: '+card[3]+' 차변 '+card[4]+' / 대변 '+card[5]+')');
+ }));
+ const closingCards=new Map();
+ for(const card of deck.filter(c=>/결산|기말/.test(c[3])&&!/결산 후/.test(c[3])))closingCards.set([card[3],card[4],card[5]].join('|'),card);
+ bank['결산'][grade].push(...Array.from(closingCards.values(),card=>n=>closeFromCard(card,n)));
+}
+// General ledger case variants. All amounts are generated as whole won.
+bank['분개'][2].push(
+ n=>simple('거래처의 받을어음 '+won(n)+'이 만기되어 보통예금으로 회수하였다.','보통예금','받을어음',n,'어음 채권이 감소하고 보통예금이 증가합니다.'),
+ n=>simple('지급어음 '+won(n)+'이 만기가 되어 보통예금에서 결제하였다.','지급어음','보통예금',n,'어음 채무와 예금이 감소합니다.'),
+ n=>simple('상품 주문 시 받은 계약금 '+won(n)+'을 거래 취소로 현금 반환하였다.','선수금','현금',n,'선수금과 현금이 감소합니다.'),
+ n=>simple('거래처에 미리 지급한 선급금 '+won(n)+'을 거래 취소로 현금 회수했다.','현금','선급금',n,'선급금이 감소하고 현금이 증가합니다.'),
+ n=>simple('단기대여금 '+won(n)+'을 보통예금으로 회수하였다.','보통예금','단기대여금',n,'대여금 회수로 자산 항목이 이동합니다.'),
+ n=>simple('은행 차입금 중 단기차입금 '+won(n)+'을 상환하였다. (보통예금 지급)','단기차입금','보통예금',n,'차입금과 예금이 감소합니다.'),
+ n=>journal('상품 '+won(n*4)+'을 매입하고 절반은 현금, 나머지는 외상으로 하였다. (3분법)',[['매입',n*4]],[['현금',n*2],['외상매입금',n*2]],'상품 매입액은 매입으로, 현금과 외상액을 각각 대변에 기록합니다.')
+);
+bank['분개'][1].push(...bank['분개'][2].slice(0,10),
+ n=>journal('상품 공급가액 '+won(n*10)+'을 판매하고 부가세 10%를 포함한 대금 중 절반은 보통예금, 절반은 외상으로 하였다. (매출원가 생략)',[['보통예금',n*5.5],['외상매출금',n*5.5]],[['상품매출',n*10],['부가세예수금',n]],'공급대가를 현금성 자산과 채권으로 나눠 기록합니다.'),
+ n=>journal('상품 공급가액 '+won(n*10)+'을 매입하고 부가세 10%를 포함한 대금 중 '+won(n*3)+'은 보통예금, 나머지는 외상으로 결제하였다. (상품계정, 전액 공제 가능)',[['상품',n*10],['부가세대급금',n]],[['보통예금',n*3],['외상매입금',n*8]],'공제 가능한 매입세액을 공급가액과 구분하고 결제수단별로 기록합니다.')
+);
+// Closing: varied dates, rates and adjustments, never general transaction questions.
+function monthlyClosing(n,expense,months){
+ const elapsed=rand(1,months-1),remaining=months-elapsed;
+ const date=13-elapsed;
+ return closingEntry(date+'월 1일에 '+months+'개월분 '+expense+' '+won(n*months)+'을 미리 지급하고 전액 '+expense+'로 기록했다. 12월 말 월할 결산분개를 하시오.','선급비용',expense,n*remaining,'차기분 비용은 자산으로 이연합니다.',won(n*months)+' ÷ '+months+'개월 × '+remaining+'개월 = '+won(n*remaining));
+}
+function advanceClosing(n,months){
+ const elapsed=rand(1,months-1),remaining=months-elapsed;
+ return closingEntry((13-elapsed)+'월 1일에 '+months+'개월분 임대료 '+won(n*months)+'을 수령하고 전액 임대료로 기록했다. 12월 말 월할 결산분개를 하시오. (임대료 계정 사용)','임대료','선수수익',n*remaining,'아직 제공하지 않은 차기 임대용역 대가는 부채입니다.',won(n*months)+' ÷ '+months+'개월 × '+remaining+'개월 = '+won(n*remaining));
+}
+function accrual(n,expense,asset){
+ const months=rand(2,6),rate=rand(2,6),principal=n*1200;
+ const amount=principal*rate*months/1200;
+ return closingEntry((13-months)+'월 1일 '+won(principal)+'을 '+(asset?'정기예금에 예치':'차입')+'했다. 연이율 '+rate+'%, 이자 결제는 내년이다. 12월 말 '+months+'개월분 결산분개를 하시오.',asset?'미수수익':expense,asset?'이자수익':'미지급비용',amount,'당기 경과기간에 해당하는 이자를 발생주의로 처리합니다.',won(principal)+' × '+rate+'% × '+months+'/12 = '+won(amount));
+}
+function depreciationClosing(n,asset){
+ const months=rand(3,11),years=rand(3,8),residual=n*2,cost=residual+n*years*12,amount=n*months;
+ return closingEntry((13-months)+'월 1일 취득한 '+asset+' 취득원가 '+won(cost)+', 잔존가치 '+won(residual)+', 내용연수 '+years+'년이다. 정액법·월할 계산으로 12월 말 결산분개를 하시오.','감가상각비','감가상각누계액',amount,'사용 기간에 해당하는 감가상각비만 인식합니다.','('+won(cost)+' − '+won(residual)+') ÷ '+years+'년 × '+months+'/12 = '+won(amount));
+}
+const closingExtra2=[
+ n=>monthlyClosing(n,'보험료',6),
+ n=>monthlyClosing(n,'임차료',12),
+ n=>advanceClosing(n,4),
+ n=>accrual(n,'이자비용',false),
+ n=>accrual(n,'이자비용',true),
+ n=>depreciationClosing(n,'차량운반구'),
+ n=>depreciationClosing(n,'건물'),
+ n=>closingEntry('당기 12월분 사무실 임차료 '+won(n)+'이 아직 지급되지 않았으며 장부에 반영되지 않았다. 결산분개를 하시오.','임차료','미지급비용',n,'당기분 미지급임차료를 비용 및 부채로 인식합니다.','미지급 당기 임차료 '+won(n)+' 전액'),
+ n=>closingEntry('결산일 현재 가수금 '+won(n)+'의 성격이 외상매출금 회수로 밝혀졌다. 정리분개를 하시오.','가수금','외상매출금',n,'임시 부채인 가수금을 제거하고 회수된 채권을 차감합니다.','확인된 회수액 '+won(n)+' 전액'),
+ n=>closingEntry('결산일 현재 가지급금 '+won(n)+'을 직원 출장 교통비로 사용한 사실을 확인하였다. 정리분개를 하시오.','여비교통비','가지급금',n,'임시 자산인 가지급금을 실제 비용으로 대체합니다.','확정된 출장 교통비 '+won(n)+' 전액'),
+ n=>closingEntry('결산 시 외상매출금 '+won(n*100)+'에 3%를 대손충당금으로 설정한다. 기존 충당금 대변 잔액은 '+won(n)+'이다.','대손상각비','대손충당금',n*2,'목표 충당금에서 기존 잔액을 차감한 부족액을 추가 설정합니다.',won(n*100)+' × 3% − '+won(n)+' = '+won(n*2))
+];
+bank['결산'][2].push(...closingExtra2);
+bank['결산'][1].push(...closingExtra2,
+ n=>closingEntry('결산일 단기매매증권의 장부금액은 '+won(n*5)+', 공정가치는 '+won(n*7)+'이다. 평가분개를 하시오.','단기매매증권','단기매매증권평가이익',n*2,'단기매매증권의 공정가치 상승분을 당기손익에 반영합니다.',won(n*7)+' − '+won(n*5)+' = '+won(n*2)),
+ n=>closingEntry('결산일 단기매매증권의 장부금액은 '+won(n*8)+', 공정가치는 '+won(n*5)+'이다. 평가분개를 하시오.','단기매매증권평가손실','단기매매증권',n*3,'단기매매증권의 공정가치 하락분을 당기손익에 반영합니다.',won(n*8)+' − '+won(n*5)+' = '+won(n*3)),
+ n=>closingEntry('결산일 현재 장기차입금 '+won(n*5)+' 중 '+won(n*2)+'은 내년 만기이다. 재분류 분개를 하시오.','장기차입금','유동성장기부채',n*2,'1년 이내에 만기가 되는 금액을 유동부채로 분류합니다.','내년 만기액 '+won(n*2)+' 전액'),
+ n=>closingEntry('결산일 제품에 대한 기말 원가 '+won(n*9)+', 순실현가능가치 '+won(n*7)+'이다. 기존 평가충당금은 없다. (제품평가충당금 계정 사용)','재고자산평가손실','제품평가충당금',n*2,'저가법에 따라 제품의 가치 감소를 인식합니다.',won(n*9)+' − '+won(n*7)+' = '+won(n*2)),
+ n=>closingEntry('결산 시 퇴직급여충당부채 필요액 '+won(n*8)+', 기존 잔액 '+won(n*5)+'이다. 부족액을 추가 설정하시오.','퇴직급여','퇴직급여충당부채',n*3,'필요한 충당부채에서 기존 잔액을 차감합니다.',won(n*8)+' − '+won(n*5)+' = '+won(n*3)),
+ n=>closingEntry('결산 시 등록한 소프트웨어 취득원가 '+won(n*20)+', 잔존가치 없음, 내용연수 4년이다. 올해 1년분 정액 상각 분개를 하시오. (직접 차감)','무형자산상각비','소프트웨어',n*5,'당기 상각액을 비용으로 인식하고 자산을 직접 차감합니다.',won(n*20)+' ÷ 4 = '+won(n*5))
+);
+// Mock-exam calculations with genuinely different topics.
+bank['기출문제'][2].push(
+ n=>number('기초상품 '+won(n*3)+', 당기순매입 '+won(n*8)+', 기말상품 '+won(n*2)+'이다. 매출원가는?',n*9,'기초상품 + 당기순매입 − 기말상품'),
+ n=>number('기초자본 '+won(n*8)+', 추가 출자 '+won(n*2)+', 당기순이익 '+won(n*3)+', 인출액 '+won(n)+'이다. 기말자본은?',n*12,'기초자본 + 출자 + 순이익 − 인출'),
+ n=>number('매출총이익 '+won(n*6)+', 판매비와관리비 '+won(n*2)+'이다. 영업이익은?',n*4,'매출총이익 − 판매비와관리비'),
+ n=>number('보통예금 기초잔액 '+won(n*7)+', 입금액 '+won(n*5)+', 출금액 '+won(n*4)+'이다. 기말잔액은?',n*8,'기초잔액 + 입금 − 출금'),
+ n=>number('외상매출금 기초 '+won(n*4)+', 당기 외상매출 '+won(n*7)+', 회수액 '+won(n*5)+'이다. 기말 외상매출금은?',n*6,'기초 외상매출금 + 외상매출 − 회수'),
+ n=>number('취득원가 '+won(n*12)+', 잔존가치 '+won(n*2)+', 내용연수 5년이다. 정액법 1년분 감가상각비는?',n*2,'(취득원가 − 잔존가치) ÷ 내용연수')
+);
+bank['기출문제'][1].push(...bank['기출문제'][2].slice(0,10),
+ n=>number('부가세 포함 공급대가 '+won(n*11)+'에서 10% 부가세액만 계산하면?',n,'공급대가 ÷ 11'),
+ n=>number('원재료 기초 '+won(n*3)+', 당기 매입 '+won(n*6)+', 기말 '+won(n*2)+'이다. 당기 원재료 사용액은?',n*7,'기초 + 당기 매입 − 기말'),
+ n=>number('당기 총제조원가 '+won(n*8)+', 기초재공품 '+won(n*2)+', 기말재공품 '+won(n*3)+'이다. 당기제품제조원가는?',n*7,'기초재공품 + 총제조원가 − 기말재공품'),
+ n=>number('재료비 '+won(n*5)+', 직접노무비 '+won(n*3)+', 제조간접비 '+won(n*2)+'로 제품 100개를 생산했다. 완성품 단위 원가는?',n/10,'총제조원가 ÷ 생산수량'),
+ n=>number('주식 100주의 액면가액은 주당 '+won(n)+', 발행가액은 주당 '+won(n*2)+'이다. 주식발행초과금은?',n*100,'(발행가액 − 액면가액) × 주식 수'),
+ n=>number('상품의 기말 취득원가 '+won(n*9)+', 순실현가능가치 '+won(n*7)+'이다. 평가손실은?',n*2,'취득원가 − 순실현가능가치'),
+ n=>number('비품 취득원가 '+won(n*8)+', 감가상각누계액 '+won(n*3)+', 처분가액 '+won(n*6)+'이다. 처분이익은?',n,'처분대금 − 장부금액')
+);
+// Prefer unplayed templates; avoid the previous round's types even when the pool cycles.
+const rotationKey='accounting-question-rotation-v2';
+let rotation={};
+try{const parsed=JSON.parse(localStorage.getItem(rotationKey)||'{}');if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))rotation=parsed;}catch(_){}
+function chooseFactories(cat,grade){
+ const pool=bank[cat][grade],key=cat+'-'+grade,old=rotation[key]||{};
+ const all=Array.from({length:pool.length},(_,i)=>i);
+ const valid=a=>Array.isArray(a)?a.filter(i=>Number.isInteger(i)&&i>=0&&i<pool.length):[];
+ const used=new Set(valid(old.used)),last=new Set(valid(old.last));
+ const fresh=shuffle(all.filter(i=>!used.has(i)&&!last.has(i)));
+ const pick=fresh.slice(0,10);
+ if(pick.length<10){
+  const spare=shuffle(all.filter(i=>!pick.includes(i)&&!last.has(i)));
+  pick.push(...spare.slice(0,10-pick.length));
+ }
+ if(pick.length<10)pick.push(...shuffle(all.filter(i=>!pick.includes(i))).slice(0,10-pick.length));
+ rotation[key]={used:(fresh.length>=10?[...new Set([...used,...pick])]:pick),last:pick};
+ try{localStorage.setItem(rotationKey,JSON.stringify(rotation));}catch(_){}
+ return shuffle(pick).map(i=>pool[i]);
+}
+
+for(const card of flashDecks[1]){
+ const [name,kind]=card;
+ if(Object.prototype.hasOwnProperty.call(accountKinds,name))continue;
+ if(['자산','유동자산','비유동자산','유형자산','무형자산','재고자산','임시 자산'].includes(kind))accountKinds[name]='자산';
+ else if(['부채','유동부채','비유동부채','임시 부채'].includes(kind))accountKinds[name]='부채';
+ else if(['자본','자본잉여금','이익잉여금'].includes(kind))accountKinds[name]='자본';
+ else if(kind==='수익')accountKinds[name]='수익';
+ else if(kind==='비용'||kind==='제조원가'||kind==='제조원가 또는 비용')accountKinds[name]='비용';
+}
+
+// Required study cards for both grades; preserve the original advanced deck and question generators.
+const requiredAccountNames='광고선전비,수도광열비,도서인쇄비,여비교통비,복리후생비,소모품비,감가상각비,운반비,수선비,통신비,대손상각비,급여,보험료,임차료,세금과공과,현금,보통예금,당좌예금,단기매매증권,상품,외상매출금,받을어음,선급금,미수금,단기대여금,토지,건물,비품,기계장치,차량운반구,외상매입금,미지급금,단기차입금,자본금,이자수익,수수료수익,임대료,유형자산처분이익,상품매출이익,무형자산처분이익'.split(',');
+const requiredExtraCards=[
+ ['수수료수익','수익','용역 제공이나 거래 중개 등의 대가로 받는 수수료 수익입니다.','거래 중개 수수료 50,000원을 현금으로 받았다. (부가세 생략)','현금 50,000원','수수료수익 50,000원'],
+ ['상품매출이익','손익 계산 개념(독립 분개 계정 아님)','상품의 순매출액에서 상품매출원가를 뺀 이익(매출총이익)입니다. 일반적으로 독립된 분개 계정이 아니라 계산으로 구합니다.','상품을 현금 150,000원에 판매하고 원가 100,000원을 대체했다. (계속기록법, 부가세 생략, 두 분개를 함께 표시) 상품매출이익 = 150,000원 - 100,000원 = 50,000원.','현금 150,000원 / 상품매출원가 100,000원','상품매출 150,000원 / 상품 100,000원'],
+ ['무형자산처분이익','수익','특허권 등의 무형자산 처분대금이 처분 시점 장부금액보다 큰 경우 발생하는 이익입니다.','장부금액 100,000원인 특허권을 150,000원에 현금 처분했다. (상각액 직접 차감 방식, 부가세 생략)','현금 150,000원','특허권 100,000원 / 무형자산처분이익 50,000원']
+];
+const legacyGrade2Cards=flashDecks[2].slice();
+const allStudyCards=new Map([...flashDecks[1],...requiredExtraCards].map(card=>[card[0],card]));
+flashDecks[1]=Array.from(allStudyCards.values());
+flashDecks[2]=requiredAccountNames.map(name=>allStudyCards.get(name));
+// Keep previously saved grade-2 wrong answers available even when their cards are no longer in the required 40.
+const accountQuizDecks={1:flashDecks[1],2:Array.from(new Map([...legacyGrade2Cards,...flashDecks[2]].map(card=>[card[0],card])).values())};
+
+let flashQueue=[],flashMissed=[],flashRound=1,flashIndex=0,flashKnown=0,flashTotal=0,flashFlipped=false,flashFinished=false;
+function startFlash(){
+ flashQueue=shuffle(flashDecks[level]);flashMissed=[];flashRound=1;flashIndex=0;flashKnown=0;flashTotal=flashQueue.length;flashFinished=false;
+ $('flashTitle').textContent='계정과목 · '+level+'급';
+ $('flashNotice').textContent='외웠으면 왼쪽, 아직 못 외웠으면 오른쪽을 선택하세요.';
+ $('flashActive').hidden=false;$('flashComplete').hidden=true;
+ showPage('flashPage');renderFlash();
+}
+function setFlashFlip(value){
+ flashFlipped=value;$('flashFront').hidden=value;$('flashReverse').hidden=!value;
+ $('flashCard').setAttribute('aria-pressed',String(value));
+ $('flashCard').setAttribute('aria-label',value?'앞면 보기':'카드 뒤집어 설명 보기');
+}
+function renderFlash(){
+ const card=flashQueue[flashIndex];
+ $('flashProgress').textContent=flashRound+'회차 · '+(flashIndex+1)+' / '+flashQueue.length;
+ $('flashLearned').textContent='외운 카드 '+flashKnown+' / '+flashTotal;
+ $('flashFill').style.width=(flashKnown/flashTotal*100)+'%';
+ $('flashWord').textContent=card[0];$('flashBackWord').textContent=card[0];$('flashKind').textContent=card[1];$('flashDesc').textContent=card[2];$('flashSituation').textContent=card[3];$('flashDebit').textContent='차변: '+card[4];$('flashCredit').textContent='대변: '+card[5];
+ setFlashFlip(false);
+}
+function classifyFlash(known){
+ if(flashFinished||$('flashPage').hidden)return;
+ const card=flashQueue[flashIndex];
+ if(known)flashKnown++;else{flashMissed.push(card);rememberAccountWrong(level,card[0]);}
+ flashIndex++;
+ if(flashIndex<flashQueue.length){renderFlash();return;}
+ if(flashMissed.length){
+  flashQueue=shuffle(flashMissed);flashMissed=[];flashIndex=0;flashRound++;
+  $('flashNotice').textContent='아직 못 외운 카드 '+flashQueue.length+'개를 다시 학습합니다.';
+  renderFlash();return;
+ }
+ flashFinished=true;$('flashActive').hidden=true;$('flashComplete').hidden=false;$('flashNotice').textContent='';
+ $('flashProgress').textContent='학습 완료';$('flashLearned').textContent='외운 카드 '+flashTotal+' / '+flashTotal;$('flashFill').style.width='100%';
+ $('flashSummary').textContent=flashTotal+'개의 계정과목을 모두 분류했습니다. 총 '+flashRound+'회차 학습을 완료했어요.';
+}
+$('flashCard').onclick=()=>{if(!flashFinished)setFlashFlip(!flashFlipped);};
+$('flashYes').onclick=()=>classifyFlash(true);
+$('flashNo').onclick=()=>classifyFlash(false);
+$('flashBack').onclick=()=>showPage('levelPage');
+$('flashHome').onclick=()=>showPage('home');
+$('flashAgain').onclick=startFlash;
+
+
+const accountWrongKey='accounting-flash-wrong-v1';
+const accountWrongBank={1:[],2:[]};
+try{
+ const saved=JSON.parse(localStorage.getItem(accountWrongKey)||'{}');
+ for(const grade of [1,2]){
+  if(Array.isArray(saved[grade]))accountWrongBank[grade]=[...new Set(saved[grade].filter(name=>accountQuizDecks[grade].some(card=>card[0]===name)))];
+ }
+}catch(_){}
+function persistAccountWrong(){try{localStorage.setItem(accountWrongKey,JSON.stringify(accountWrongBank));}catch(_){}}
+function rememberAccountWrong(grade,name){
+ if(!accountWrongBank[grade].includes(name)){accountWrongBank[grade].push(name);persistAccountWrong();}
+}
+let accountQuizQueue=[],accountQuizIndex=0,accountQuizScore=0,accountQuizSelected='',accountQuizGraded=false;
+function startAccountQuiz(grade){
+ if(category!=='계정과목')return;
+ if(!accountWrongBank[grade].length){
+  $('wrongLevelHint').textContent=grade+'급에 저장된 오답이 없습니다.';$('wrongLevelHint').hidden=false;return;
+ }
+ level=grade;accountQuizQueue=shuffle(accountQuizDecks[grade].filter(card=>accountWrongBank[grade].includes(card[0])));
+ accountQuizIndex=0;accountQuizScore=0;
+ $('accountQuizTitle').textContent='계정과목 · '+level+'급 오답 퀴즈';
+ showPage('accountQuizPage');renderAccountQuiz();
+}
+function accountQuizProgress(){
+ $('accountQuizProgress').textContent='문제 '+(accountQuizIndex+1)+' / '+accountQuizQueue.length+' · 남은 오답 '+accountWrongBank[level].length+'개';
+}
+function renderAccountQuiz(){
+ const card=accountQuizQueue[accountQuizIndex];
+ accountQuizSelected='';accountQuizGraded=false;
+ $('accountQuizActive').hidden=false;$('accountQuizInstructions').textContent='설명에 해당하는 계정과목을 고르세요.';
+ $('accountQuizQuestion').textContent=card[2];$('accountQuizFeedback').textContent='';
+ $('accountQuizCheck').disabled=true;$('accountQuizNext').disabled=true;$('accountQuizNext').textContent=accountQuizIndex===accountQuizQueue.length-1?'결과 보기':'다음 문제';
+ accountQuizProgress();
+ const choices=$('accountQuizChoices');choices.replaceChildren();
+ const wrong=shuffle(flashDecks[level].filter(x=>x[0]!==card[0]).map(x=>x[0])).slice(0,3);
+ shuffle([card[0],...wrong]).forEach(name=>{
+  const b=field('button',{type:'button',className:'accountQuizOption',textContent:name,value:name});
+  b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+   if(accountQuizGraded)return;
+   accountQuizSelected=name;
+   Array.from(choices.children).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   $('accountQuizCheck').disabled=false;
+  };
+  choices.append(b);
+ });
+}
+function checkAccountQuiz(){
+ if(accountQuizGraded||!accountQuizSelected)return;
+ const card=accountQuizQueue[accountQuizIndex];if(!card)return;
+ accountQuizGraded=true;
+ const correct=accountQuizSelected===card[0];
+ if(correct){accountQuizScore++;accountWrongBank[level]=accountWrongBank[level].filter(name=>name!==card[0]);persistAccountWrong();}
+ Array.from($('accountQuizChoices').children).forEach(b=>{
+  b.disabled=true;if(b.value===card[0])b.dataset.result='correct';else if(b.value===accountQuizSelected)b.dataset.result='wrong';
+ });
+ $('accountQuizFeedback').textContent=(correct?'정답입니다! 오답 목록에서 제거했습니다.':'오답입니다. 오답 목록에 유지됩니다.')+'\n\n정답: '+card[0]+' ('+card[1]+')\n'+card[2]+'\n\n[예시 분개]\n'+card[3]+'\n차변: '+card[4]+'\n대변: '+card[5];
+ $('accountQuizCheck').disabled=true;$('accountQuizNext').disabled=false;accountQuizProgress();
+}
+function nextAccountQuiz(){
+ if(!accountQuizGraded||accountQuizIndex>=accountQuizQueue.length)return;
+ if(++accountQuizIndex<accountQuizQueue.length){renderAccountQuiz();return;}
+ $('accountQuizActive').hidden=true;$('accountQuizProgress').textContent='오답 퀴즈 완료';
+ $('accountQuizQuestion').textContent=accountQuizQueue.length+'문제 중 '+accountQuizScore+'문제 정답!';
+ $('accountQuizInstructions').textContent='';
+ $('accountQuizFeedback').textContent=accountWrongBank[level].length?'남은 '+level+'급 오답: '+accountWrongBank[level].length+'개. 급수 선택 화면에서 다시 도전할 수 있어요.':'모든 '+level+'급 계정과목 오답을 해결했습니다!';
+}
+$('accountQuizCheck').onclick=checkAccountQuiz;
+$('accountQuizNext').onclick=nextAccountQuiz;
+$('accountQuizStop').onclick=$('accountQuizBack').onclick=()=>showPage('levelPage');
+$('accountQuizHome').onclick=()=>showPage('home');
+
+showPage('home');
+</script></body></html>
